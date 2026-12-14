@@ -1,0 +1,6 @@
+{
+  "name": "El Negocio en el Bolsillo",
+  "description": "Gestión comercial móvil para PyMEs y comercios argentinos: productos, stock, precios, control diario y estructura multiempresa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

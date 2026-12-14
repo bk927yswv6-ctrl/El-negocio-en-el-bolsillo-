@@ -1,0 +1,1587 @@
+Paquete 02 — Módulos comerciales — CONTENIDO PARA AUDITORÍA
+
+> Documento generado a partir de `ENB_02_MODULOS_COMERCIALES.zip`. El contenido de cada archivo fuente se conserva en bloques de código para facilitar su lectura en Google AI Studio.
+
+Descripción
+
+Contiene los 30 módulos JavaScript y su documentación original.
+
+Índice de archivos
+
+• README_GENERAL.md (2770 bytes)
+• INVENTARIO_ARCHIVOS.md (2741 bytes)
+• modulos/01-05/price-manager.js (5417 bytes)
+• modulos/01-05/promotions.js (5232 bytes)
+• modulos/01-05/loyalty.js (4417 bytes)
+• modulos/01-05/branches.js (3637 bytes)
+• modulos/01-05/backup.js (4752 bytes)
+• modulos/06-10/invoicing.js (3458 bytes)
+• modulos/06-10/taxes.js (2790 bytes)
+• modulos/06-10/deliveries.js (3090 bytes)
+• modulos/06-10/cash-flow.js (2563 bytes)
+• modulos/06-10/budgets.js (2778 bytes)
+• modulos/11-15/returns.js (2925 bytes)
+• modulos/11-15/appointments.js (2331 bytes)
+• modulos/11-15/tasks.js (2363 bytes)
+• modulos/11-15/notifications.js (1955 bytes)
+• modulos/11-15/documents.js (1866 bytes)
+• modulos/16-20/price-lists.js (2358 bytes)
+• modulos/16-20/commissions.js (2371 bytes)
+• modulos/16-20/shifts.js (2753 bytes)
+• modulos/16-20/recurring-expenses.js (2774 bytes)
+• modulos/16-20/product-bundles.js (2376 bytes)
+• modulos/21-25/whatsapp.js (1662 bytes)
+• modulos/21-25/customer-portal.js (1704 bytes)
+• modulos/21-25/suppliers-portal.js (1845 bytes)
+• modulos/21-25/sales-goals.js (2766 bytes)
+• modulos/21-25/customer-segmentation.js (1887 bytes)
+• modulos/26-30/ai-assistant.js (1742 bytes)
+• modulos/26-30/sales-forecast.js (2564 bytes)
+• modulos/26-30/inventory-forecast.js (1910 bytes)
+• modulos/26-30/audit-log.js (1666 bytes)
+• modulos/26-30/business-settings.js (2299 bytes)
+• documentacion/originales/el_negocio_5_modulos_v2_README-V2.txt (2696 bytes)
+• documentacion/originales/ENB_modulos_06_a_10_README-INTEGRACION.txt (1901 bytes)
+• documentacion/originales/ENB_modulos_11_a_16_README-INTEGRACION.txt (1822 bytes)
+• documentacion/originales/ENB_modulos_16_a_21_README-INTEGRACION.txt (1735 bytes)
+• documentacion/originales/ENB_gestion_comercial_clientes_21_a_25_README-INTEGRACION.txt (2189 bytes)
+• documentacion/originales/ENB_inteligencia_administracion_26_a_30_README-INTEGRACION.txt (2093 bytes)
+
+────────
+
+Contenido completo de los archivos
+
+Archivo: README_GENERAL.md
+
+# El Negocio en el Bolsillo — Paquete 02: módulos comerciales
+
+## Contenido
+Este paquete reúne los 30 archivos JavaScript de módulos entregados en los seis ZIP originales.
+Los archivos `.js` se conservaron sin reescritura: se organizaron por rango y se añadieron
+documentación e inventario para facilitar la revisión en Google AI Studio.
+
+## Organización
+
+| Rango | Módulos |
+|---|---|
+| 01–05 | Gestor de precios, promociones, fidelización, sucursales, respaldos |
+| 06–10 | Facturación/comprobantes, impuestos, entregas, flujo de fondos, presupuestos |
+| 11–15 | Devoluciones, turnos, tareas, notificaciones, documentos |
+| 16–20 | Listas de precios, comisiones, turnos del personal, gastos recurrentes, combos |
+| 21–25 | WhatsApp, portal de clientes, portal de proveedores, objetivos, segmentación |
+| 26–30 | Asistente IA, pronóstico de ventas, pronóstico de inventario, auditoría, configuración |
+
+## Estado y advertencias importantes
+
+Este paquete **no es una integración lista para producción**. Los propios módulos y sus README
+indican que varias funciones trabajan en modo demo/localStorage o dependen de adaptadores
+que todavía deben conectarse. No se incluyen aquí las tablas, migraciones SQL, RPC, políticas
+RLS, backend ni credenciales.
+
+Puntos que requieren revisión antes de producción:
+- Los cinco archivos del grupo 01–05 son la entrega V2 y requieren `window.ENB2` (`q`, `ins`,
+  `upd`) y un mapeo correcto de tablas/columnas.
+- Los módulos 06–25 usan APIs globales y adaptadores propios; deben conectarse a la capa
+  integradora y al esquema real.
+- Los portales de clientes/proveedores necesitan autenticación individual y RLS restrictiva.
+- Devoluciones, combos, promociones, fidelización y movimientos financieros requieren
+  operaciones seguras/transaccionales del servidor para evitar inconsistencias.
+- `invoicing.js` no emite comprobantes fiscales ni CAE; la conexión con ARCA no está hecha.
+- El asistente IA no contiene API key ni debe llamar al proveedor directamente desde el navegador.
+- Auditoría necesita un servicio append-only del lado servidor.
+- Los pronósticos son estimaciones y no contemplan automáticamente todos los factores del negocio.
+
+## Validación realizada al empaquetar
+- 30 archivos JavaScript únicos.
+- No se detectaron nombres de archivo duplicados entre los seis ZIP.
+- Se verificó sintaxis JavaScript con `node --check` para los 30 archivos.
+- Esta comprobación no equivale a pruebas funcionales ni confirma que los adaptadores o tablas existan.
+
+## Próximo paso recomendado
+Auditar dependencias, APIs globales, adaptadores, `ENB`/`ENB2`, tablas, columnas, RPC y RLS
+contra el paquete de aplicación y el paquete de integración antes de modificar o desplegar.
+
+Archivo: INVENTARIO_ARCHIVOS.md
+
+# Inventario del paquete 02
+
+| Archivo | Grupo | ZIP de origen | SHA-256 |
+|---|---:|---|---|
+| `price-manager.js` | 01-05 | `el_negocio_5_modulos_v2.zip` | `e2774da5cea25bfc…` |
+| `promotions.js` | 01-05 | `el_negocio_5_modulos_v2.zip` | `62c0b2de438c3095…` |
+| `loyalty.js` | 01-05 | `el_negocio_5_modulos_v2.zip` | `bc2b2b43c63d8b9e…` |
+| `branches.js` | 01-05 | `el_negocio_5_modulos_v2.zip` | `40abfc3a1d87a1d2…` |
+| `backup.js` | 01-05 | `el_negocio_5_modulos_v2.zip` | `55c7f570c13f780f…` |
+| `invoicing.js` | 06-10 | `ENB_modulos_06_a_10.zip` | `4dfc0ac1ac873575…` |
+| `taxes.js` | 06-10 | `ENB_modulos_06_a_10.zip` | `16eca0a56b622fe6…` |
+| `deliveries.js` | 06-10 | `ENB_modulos_06_a_10.zip` | `3f1b8cbab63dbee5…` |
+| `cash-flow.js` | 06-10 | `ENB_modulos_06_a_10.zip` | `b493a619bd49d90d…` |
+| `budgets.js` | 06-10 | `ENB_modulos_06_a_10.zip` | `61b28b190886e968…` |
+| `returns.js` | 11-15 | `ENB_modulos_11_a_16.zip` | `e337191569776c54…` |
+| `appointments.js` | 11-15 | `ENB_modulos_11_a_16.zip` | `c7240da3a7878f85…` |
+| `tasks.js` | 11-15 | `ENB_modulos_11_a_16.zip` | `4318d515893b8b78…` |
+| `notifications.js` | 11-15 | `ENB_modulos_11_a_16.zip` | `b5a50cbdb303dc07…` |
+| `documents.js` | 11-15 | `ENB_modulos_11_a_16.zip` | `7cc074495792f694…` |
+| `price-lists.js` | 16-20 | `ENB_modulos_16_a_21.zip` | `46cdeb460219a8fb…` |
+| `commissions.js` | 16-20 | `ENB_modulos_16_a_21.zip` | `b02fff9108b9ff30…` |
+| `shifts.js` | 16-20 | `ENB_modulos_16_a_21.zip` | `06d6eb3d12b9b8bf…` |
+| `recurring-expenses.js` | 16-20 | `ENB_modulos_16_a_21.zip` | `79748e82bf110552…` |
+| `product-bundles.js` | 16-20 | `ENB_modulos_16_a_21.zip` | `d2353c236c9b3794…` |
+| `whatsapp.js` | 21-25 | `ENB_gestion_comercial_clientes_21_a_25.zip` | `88d9f094ebb7d2e9…` |
+| `customer-portal.js` | 21-25 | `ENB_gestion_comercial_clientes_21_a_25.zip` | `dd051c069400aab9…` |
+| `suppliers-portal.js` | 21-25 | `ENB_gestion_comercial_clientes_21_a_25.zip` | `8a9864444ed7b767…` |
+| `sales-goals.js` | 21-25 | `ENB_gestion_comercial_clientes_21_a_25.zip` | `c79f396b2f0293f0…` |
+| `customer-segmentation.js` | 21-25 | `ENB_gestion_comercial_clientes_21_a_25.zip` | `e790580b77ca385f…` |
+| `ai-assistant.js` | 26-30 | `ENB_inteligencia_administracion_26_a_30.zip` | `4fbe669a26b111e9…` |
+| `sales-forecast.js` | 26-30 | `ENB_inteligencia_administracion_26_a_30.zip` | `1060e8cb75290f65…` |
+| `inventory-forecast.js` | 26-30 | `ENB_inteligencia_administracion_26_a_30.zip` | `615cea0d8002082c…` |
+| `audit-log.js` | 26-30 | `ENB_inteligencia_administracion_26_a_30.zip` | `0df80dc84b6fa38d…` |
+| `business-settings.js` | 26-30 | `ENB_inteligencia_administracion_26_a_30.zip` | `9880a42646466dcb…` |
+
+Archivo: modulos/01-05/price-manager.js
+
+/* price-manager.js | V2
+ * Gestor de precios: simulador, margen mínimo, actualización masiva y registro local de cambios.
+ * Requiere window.ENB2 con q(), upd() y opcionalmente S / biz().
+ * IMPORTANTE: el historial persistente requiere la tabla business_price_history (migración posterior).
+ */
+(function () {
+  'use strict';
+  const E = window.ENB2;
+  if (!E) { console.warn('[ENB] price-manager.js requiere ENB2'); return; }
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const money = n => new Intl.NumberFormat('es-AR', {style:'currency',currency:'ARS',maximumFractionDigits:2}).format(Number(n)||0);
+  const num = v => Number(String(v ?? '').replace(',', '.')) || 0;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const root = () => $('#view-price-manager') || $('#view-prices');
+  const state = { rows:[], pct:0, minMargin:0, filter:'', busy:false };
+
+  function getPrice(p) { return num(p.price ?? p.sale_price ?? p.selling_price); }
+  function getCost(p) { return num(p.cost ?? p.cost_price ?? p.purchase_price); }
+  function getName(p) { return p.name ?? p.title ?? p.product_name ?? 'Producto sin nombre'; }
+  function margin(price,cost) { return price > 0 ? ((price-cost)/price)*100 : (cost>0 ? -100 : 0); }
+
+  async function load() {
+    state.busy = true;
+    try {
+      const rows = await E.q('products');
+      state.rows = Array.isArray(rows) ? rows : [];
+      render();
+    } catch (e) {
+      showError('No se pudieron cargar los productos: ' + (e.message || e));
+    } finally { state.busy = false; }
+  }
+
+  function showError(msg) {
+    const r = root(); if (!r) return;
+    const box = $('#pm-message',r);
+    if (box) { box.textContent = msg; box.hidden = false; }
+    else alert(msg);
+  }
+  function message(msg, bad=false) {
+    const box = $('#pm-message',root());
+    if (box) { box.textContent=msg; box.hidden=false; box.dataset.error=bad?'1':'0'; }
+  }
+
+  function render() {
+    const r = root(); if (!r) return;
+    const filtered = state.rows.filter(p => getName(p).toLowerCase().includes(state.filter.toLowerCase()));
+    r.innerHTML = `
+      <section class="enb-module">
+        <header><h2>Gestión de precios</h2><p>Simulá aumentos, controlá márgenes y actualizá precios.</p></header>
+        <div id="pm-message" role="status" hidden></div>
+        <div class="enb-panel">
+          <label>Buscar producto <input id="pm-filter" value="${esc(state.filter)}" placeholder="Nombre del producto"></label>
+          <div class="enb-grid">
+            <label>Aumento general (%) <input id="pm-pct" type="number" step="0.1" value="${state.pct}"></label>
+            <label>Margen mínimo (%) <input id="pm-margin" type="number" step="0.1" value="${state.minMargin}"></label>
+          </div>
+          <button type="button" id="pm-preview">Simular aumento</button>
+          <button type="button" id="pm-save" disabled>Guardar precios simulados</button>
+        </div>
+        <div class="enb-panel"><div class="enb-table-wrap"><table>
+          <thead><tr><th>Producto</th><th>Costo</th><th>Precio actual</th><th>Nuevo precio</th><th>Margen actual</th><th>Margen nuevo</th><th>Estado</th></tr></thead>
+          <tbody>${filtered.map(p => {
+            const price=getPrice(p), cost=getCost(p), proposed=price*(1+state.pct/100), m=margin(price,cost), nm=margin(proposed,cost);
+            return `<tr data-id="${esc(p.id)}"><td>${esc(getName(p))}</td><td>${money(cost)}</td><td>${money(price)}</td><td class="pm-new">${money(proposed)}</td><td>${m.toFixed(1)}%</td><td class="pm-new-margin">${nm.toFixed(1)}%</td><td>${nm<state.minMargin?'<strong>Margen bajo</strong>':'OK'}</td></tr>`;
+          }).join('') || '<tr><td colspan="7">No hay productos para mostrar.</td></tr>'}</tbody>
+        </table></div></div>
+      </section>`;
+    $('#pm-filter',r).addEventListener('input',e=>{state.filter=e.target.value; render();});
+    $('#pm-pct',r).addEventListener('input',e=>{state.pct=num(e.target.value);});
+    $('#pm-margin',r).addEventListener('input',e=>{state.minMargin=num(e.target.value);});
+    $('#pm-preview',r).addEventListener('click',()=>{ render(); $('#pm-save',root()).disabled=false; message('Simulación lista. Revisá los márgenes antes de guardar.'); });
+    $('#pm-save',r).addEventListener('click',save);
+  }
+
+  async function save() {
+    if (!confirm('¿Aplicar el aumento simulado a los productos visibles? Esta acción modifica sus precios.')) return;
+    const r=root(), ids=new Set([...r.querySelectorAll('tbody tr[data-id]')].map(x=>x.dataset.id));
+    const targets=state.rows.filter(p=>ids.has(String(p.id)));
+    let ok=0, errors=[];
+    for (const p of targets) {
+      const old=getPrice(p), cost=getCost(p), next=Math.round(old*(1+state.pct/100)*100)/100;
+      if (!(next>0) || !p.id) continue;
+      try {
+        // La tabla de productos puede usar distintos nombres; se actualiza solo el campo price conocido por el módulo V1.
+        await E.upd('products', p.id, {price:next});
+        ok++;
+      } catch(e) { errors.push(getName(p)+': '+(e.message||e)); }
+    }
+    message(`Actualizados: ${ok}. Errores: ${errors.length}.`+(errors.length?' '+errors.slice(0,3).join(' | '):''), errors.length>0);
+    await load();
+  }
+
+  window.ENBPriceManager = {load, render};
+  document.addEventListener('DOMContentLoaded',()=>{ if(root()) load(); });
+})();
+
+Archivo: modulos/01-05/promotions.js
+
+/* promotions.js | V2
+ * Promociones configurables: porcentaje, importe fijo, 2x1 y descuento por cantidad.
+ * Requiere ENB2.q/ins/upd y tabla business_promotions.
+ * La aplicación automática del descuento en ventas requiere integrar el RPC de ventas; este módulo no altera ventas por su cuenta.
+ */
+(function () {
+  'use strict';
+  const E=window.ENB2; if(!E){console.warn('[ENB] promotions.js requiere ENB2');return;}
+  const $=(s,r=document)=>r.querySelector(s);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(Number(n)||0);
+  const root=()=>$('#view-promotions');
+  const S={items:[],products:[],busy:false};
+  const types=[['percentage','Porcentaje'],['fixed','Importe fijo'],['2x1','2x1'],['quantity','Por cantidad']];
+  const dateNow=()=>new Date().toISOString().slice(0,10);
+
+  async function load(){
+    const r=root(); if(!r)return;
+    try{
+      const [items,products]=await Promise.all([E.q('promotions'),E.q('products')]);
+      S.items=Array.isArray(items)?items:[]; S.products=Array.isArray(products)?products:[];
+      render();
+    }catch(e){r.innerHTML=`<p role="alert">No se pudieron cargar las promociones. Verificá la tabla business_promotions y sus permisos. ${esc(e.message||e)}</p>`;}
+  }
+  function labelType(t){return (types.find(x=>x[0]===t)||[])[1]||t||'—';}
+  function render(){
+    const r=root();if(!r)return;
+    r.innerHTML=`<section class="enb-module">
+      <header><h2>Promociones</h2><p>Creá ofertas con fechas, productos y condiciones.</p></header>
+      <div id="pr-msg" role="status" hidden></div>
+      <form id="pr-form" class="enb-panel">
+        <h3>Nueva promoción</h3>
+        <label>Nombre <input name="name" required maxlength="80" placeholder="Ej. 10% en bebidas"></label>
+        <div class="enb-grid">
+          <label>Tipo <select name="discount_type">${types.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>
+          <label>Valor <input name="discount_value" type="number" min="0" step="0.01" required></label>
+          <label>Compra mínima (unidades) <input name="min_quantity" type="number" min="1" value="1"></label>
+          <label>Inicio <input name="starts_at" type="date" value="${dateNow()}"></label>
+          <label>Fin <input name="ends_at" type="date"></label>
+        </div>
+        <label>Producto (opcional) <select name="product_id"><option value="">Todos los productos</option>${S.products.map(p=>`<option value="${esc(p.id)}">${esc(p.name||p.title||p.id)}</option>`).join('')}</select></label>
+        <label><input type="checkbox" name="active" checked> Activar al guardar</label>
+        <button type="submit">Crear promoción</button>
+      </form>
+      <div class="enb-panel"><h3>Promociones creadas</h3>
+        <div class="enb-table-wrap"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Valor</th><th>Vigencia</th><th>Estado</th><th>Acción</th></tr></thead>
+        <tbody>${S.items.map(p=>`<tr><td>${esc(p.name)}</td><td>${labelType(p.discount_type)}</td><td>${p.discount_type==='percentage'?esc(p.discount_value)+'%':money(p.discount_value)}</td><td>${esc(p.starts_at||'—')} a ${esc(p.ends_at||'—')}</td><td>${p.active?'Activa':'Pausada'}</td><td><button data-toggle="${esc(p.id)}" type="button">${p.active?'Pausar':'Activar'}</button></td></tr>`).join('')||'<tr><td colspan="6">Todavía no hay promociones.</td></tr>'}</tbody></table></div>
+      </div>
+      <p class="enb-note">Aviso: las promociones se administran aquí, pero todavía no se descuentan automáticamente en el cobro. Eso requiere conectar la lógica con la función segura de ventas.</p>
+    </section>`;
+    $('#pr-form',r).addEventListener('submit',create);
+    r.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.toggle)));
+  }
+  function msg(t,bad=false){const x=$('#pr-msg',root());if(x){x.hidden=false;x.textContent=t;x.dataset.error=bad?'1':'0';}}
+  async function create(ev){
+    ev.preventDefault();const f=new FormData(ev.currentTarget), type=f.get('discount_type'), value=Number(f.get('discount_value'));
+    if(!(value>0)){msg('El valor debe ser mayor que cero.',true);return;}
+    const start=f.get('starts_at'),end=f.get('ends_at');
+    if(start&&end&&end<start){msg('La fecha de finalización no puede ser anterior al inicio.',true);return;}
+    const payload={name:String(f.get('name')).trim(),discount_type:type,discount_value:value,min_quantity:Math.max(1,Number(f.get('min_quantity'))||1),starts_at:start||null,ends_at:end||null,product_id:f.get('product_id')||null,active:f.get('active')==='on'};
+    try{await E.ins('promotions',payload);msg('Promoción creada.');await load();}
+    catch(e){msg('No se pudo guardar: '+(e.message||e),true);}
+  }
+  async function toggle(id){
+    const p=S.items.find(x=>String(x.id)===String(id));if(!p)return;
+    try{await E.upd('promotions',id,{active:!p.active});await load();}
+    catch(e){msg('No se pudo cambiar el estado: '+(e.message||e),true);}
+  }
+  window.ENBPromotions={load,render};
+  document.addEventListener('DOMContentLoaded',()=>{if(root())load();});
+})();
+
+Archivo: modulos/01-05/loyalty.js
+
+/* loyalty.js | V2
+ * Programa de fidelización: puntos, niveles, recompensas y vencimiento configurables.
+ * Requiere tablas loyalty_accounts y loyalty_transactions.
+ * Los puntos automáticos por ventas y las reversiones por anulaciones deben ejecutarse en RPC del servidor.
+ */
+(function(){
+  'use strict';
+  const E=window.ENB2;if(!E){console.warn('[ENB] loyalty.js requiere ENB2');return;}
+  const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const root=()=>$('#view-loyalty');
+  const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(Number(n)||0);
+  const S={clients:[],accounts:[],tx:[],settings:{rate:1,expiry:365},filter:''};
+  async function load(){
+    if(!root())return;
+    try{
+      const [clients,accounts,tx]=await Promise.all([E.q('clients'),E.q('loyaltyAccounts'),E.q('loyaltyTransactions')]);
+      S.clients=Array.isArray(clients)?clients:[];S.accounts=Array.isArray(accounts)?accounts:[];S.tx=Array.isArray(tx)?tx:[];
+      render();
+    }catch(e){root().innerHTML=`<p role="alert">No se pudo cargar fidelización. Verificá las tablas y permisos necesarios. ${esc(e.message||e)}</p>`;}
+  }
+  const points=id=>S.tx.filter(t=>String(t.client_id)===String(id)).reduce((a,t)=>a+Number(t.points_delta||0),0);
+  const clientName=c=>c.name||c.full_name||c.business_name||'Cliente';
+  function render(){
+    const r=root();if(!r)return;
+    const clients=S.clients.filter(c=>clientName(c).toLowerCase().includes(S.filter.toLowerCase()));
+    r.innerHTML=`<section class="enb-module">
+      <header><h2>Fidelización</h2><p>Administrá puntos, niveles y recompensas de tus clientes.</p></header>
+      <div id="loy-msg" role="status" hidden></div>
+      <div class="enb-panel enb-grid">
+        <label>Pesos por punto <input id="loy-rate" type="number" min="1" value="${S.settings.rate}"></label>
+        <label>Vencimiento de puntos (días) <input id="loy-expiry" type="number" min="0" value="${S.settings.expiry}"></label>
+        <button id="loy-save-settings" type="button">Guardar parámetros</button>
+      </div>
+      <div class="enb-panel">
+        <label>Buscar cliente <input id="loy-filter" value="${esc(S.filter)}" placeholder="Nombre"></label>
+        <div class="enb-table-wrap"><table><thead><tr><th>Cliente</th><th>Puntos</th><th>Nivel</th><th>Movimiento manual</th></tr></thead>
+        <tbody>${clients.map(c=>{const p=points(c.id),level=p>=1000?'Oro':p>=300?'Plata':'Inicial';return `<tr><td>${esc(clientName(c))}</td><td>${p}</td><td>${level}</td><td><button type="button" data-adjust="${esc(c.id)}" data-points="10">+10</button> <button type="button" data-adjust="${esc(c.id)}" data-points="-10">−10</button></td></tr>`;}).join('')||'<tr><td colspan="4">No hay clientes.</td></tr>'}</tbody></table></div>
+      </div>
+      <div class="enb-panel"><h3>Recompensas sugeridas</h3><ul><li>Inicial: beneficio de bienvenida</li><li>Plata: premio a partir de 300 puntos</li><li>Oro: premio a partir de 1.000 puntos</li></ul><p class="enb-note">Los niveles son informativos en esta versión. El canje real y la caducidad automática necesitan operaciones transaccionales del servidor.</p></div>
+    </section>`;
+    $('#loy-filter',r).addEventListener('input',e=>{S.filter=e.target.value;render();});
+    $('#loy-save-settings',r).addEventListener('click',()=>{S.settings.rate=Math.max(1,Number($('#loy-rate',r).value)||1);S.settings.expiry=Math.max(0,Number($('#loy-expiry',r).value)||0);msg('Parámetros aplicados a esta pantalla. Para persistirlos se necesita configurar la tabla de ajustes.');});
+    r.querySelectorAll('[data-adjust]').forEach(b=>b.addEventListener('click',()=>adjust(b.dataset.adjust,Number(b.dataset.points))));
+  }
+  function msg(t,bad=false){const x=$('#loy-msg',root());if(x){x.hidden=false;x.textContent=t;x.dataset.error=bad?'1':'0';}}
+  async function adjust(clientId,delta){
+    if(!confirm(`¿Registrar un ajuste manual de ${delta} puntos?`))return;
+    try{
+      await E.ins('loyaltyTransactions',{client_id:clientId,points_delta:delta,reason:'Ajuste manual',created_at:new Date().toISOString()});
+      await load();
+    }catch(e){msg('No se pudo registrar el movimiento: '+(e.message||e),true);}
+  }
+  window.ENBLoyalty={load,render};
+  document.addEventListener('DOMContentLoaded',()=>{if(root())load();});
+})();
+
+Archivo: modulos/01-05/branches.js
+
+/* branches.js | V2
+ * Gestión de sucursales y responsables.
+ * Requiere tabla business_branches. La asignación segura de usuarios y el stock por sucursal
+ * requieren tablas/RPC/RLS adicionales; no se simulan desde el navegador.
+ */
+(function(){
+  'use strict';
+  const E=window.ENB2;if(!E){console.warn('[ENB] branches.js requiere ENB2');return;}
+  const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const root=()=>$('#view-branches');const S={rows:[]};
+  async function load(){
+    if(!root())return;
+    try{const x=await E.q('branches');S.rows=Array.isArray(x)?x:[];render();}
+    catch(e){root().innerHTML=`<p role="alert">No se pudieron cargar las sucursales. Verificá business_branches y sus permisos. ${esc(e.message||e)}</p>`;}
+  }
+  function render(){
+    const r=root();if(!r)return;
+    r.innerHTML=`<section class="enb-module">
+      <header><h2>Sucursales</h2><p>Organizá los locales de tu negocio desde un solo lugar.</p></header>
+      <div id="br-msg" role="status" hidden></div>
+      <form id="br-form" class="enb-panel">
+        <h3>Agregar sucursal</h3>
+        <label>Nombre del local <input name="name" required maxlength="80" placeholder="Ej. Local Centro"></label>
+        <div class="enb-grid"><label>Dirección <input name="address" maxlength="160"></label><label>Teléfono <input name="phone" maxlength="40"></label></div>
+        <label>Responsable (referencia) <input name="manager_name" maxlength="100"></label>
+        <button type="submit">Guardar sucursal</button>
+      </form>
+      <div class="enb-panel"><h3>Locales registrados</h3>
+        ${S.rows.map(b=>`<article class="enb-branch"><div><strong>${esc(b.name)}</strong><p>${esc(b.address||'Sin dirección')} · ${esc(b.phone||'Sin teléfono')}</p><small>Responsable: ${esc(b.manager_name||'Sin asignar')}</small></div><button type="button" data-active="${esc(b.id)}">${b.active===false?'Reactivar':'Desactivar'}</button></article>`).join('')||'<p>Todavía no agregaste sucursales.</p>'}
+      </div>
+      <div class="enb-panel"><h3>Próxima etapa: operación multi-sucursal</h3><ul><li>Stock independiente por local</li><li>Transferencias entre sucursales con historial</li><li>Ventas y caja separadas por local</li><li>Permisos por responsable y reportes comparativos</li></ul><p class="enb-note">Esta pantalla administra los datos básicos. No cambia el stock ni asigna permisos de acceso todavía.</p></div>
+    </section>`;
+    $('#br-form',r).addEventListener('submit',create);
+    r.querySelectorAll('[data-active]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.active)));
+  }
+  function msg(t,bad=false){const x=$('#br-msg',root());if(x){x.hidden=false;x.textContent=t;x.dataset.error=bad?'1':'0';}}
+  async function create(ev){
+    ev.preventDefault();const f=new FormData(ev.currentTarget);
+    const payload={name:String(f.get('name')).trim(),address:String(f.get('address')||'').trim()||null,phone:String(f.get('phone')||'').trim()||null,manager_name:String(f.get('manager_name')||'').trim()||null,active:true};
+    try{await E.ins('branches',payload);await load();}
+    catch(e){msg('No se pudo guardar la sucursal: '+(e.message||e),true);}
+  }
+  async function toggle(id){
+    const b=S.rows.find(x=>String(x.id)===String(id));if(!b)return;
+    try{await E.upd('branches',id,{active:b.active===false});await load();}
+    catch(e){msg('No se pudo cambiar el estado: '+(e.message||e),true);}
+  }
+  window.ENBBranches={load,render};
+  document.addEventListener('DOMContentLoaded',()=>{if(root())load();});
+})();
+
+Archivo: modulos/01-05/backup.js
+
+/* backup.js | V2
+ * Exportación JSON/CSV y validación básica de integridad.
+ * No es un backup físico de PostgreSQL ni incluye archivos almacenados en Supabase Storage.
+ * Restauración deliberadamente deshabilitada hasta contar con un importador transaccional y validado.
+ */
+(function(){
+  'use strict';
+  const E=window.ENB2;if(!E){console.warn('[ENB] backup.js requiere ENB2');return;}
+  const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const root=()=>$('#view-backup');
+  const sources=['products','sales','saleItems','purchases','purchaseItems','clients','suppliers','expenses','orders','orderItems','employees','branches','promotions','loyaltyAccounts','loyaltyTransactions'];
+  const state={busy:false,last:null};
+  function download(name,content,type){
+    const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  async function collect(){
+    const data={},errors=[];
+    for(const key of sources){
+      try{
+        const rows=await E.q(key);
+        data[key]=Array.isArray(rows)?rows:[];
+        if(data[key].length>=5000)errors.push(`${key}: alcanzó el límite de 5.000 registros; la exportación puede estar incompleta.`);
+      }catch(e){errors.push(`${key}: ${e.message||e}`);}
+    }
+    return {format:'ENB-backup-v2',created_at:new Date().toISOString(),data,errors};
+  }
+  function validate(pack){
+    const checks=[];
+    for(const [key,rows] of Object.entries(pack.data||{})){
+      checks.push({source:key,records:Array.isArray(rows)?rows.length:0,valid:Array.isArray(rows)});
+    }
+    return {valid:checks.every(x=>x.valid)&&!(pack.errors||[]).length,checks,errors:pack.errors||[]};
+  }
+  async function exportJSON(){
+    if(state.busy)return;state.busy=true;status('Preparando exportación…');
+    try{
+      const pack=await collect();state.last=pack;const report=validate(pack);
+      download(`enb-respaldo-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(pack,null,2),'application/json');
+      status(`Exportación generada. ${Object.values(pack.data).reduce((n,a)=>n+a.length,0)} registros en ${Object.keys(pack.data).length} conjuntos. ${report.errors.length?'Hay advertencias: '+report.errors.join(' | '):'Sin errores de lectura detectados.'}`,report.errors.length>0);
+    }catch(e){status('No se pudo exportar: '+(e.message||e),true);}
+    finally{state.busy=false;}
+  }
+  async function exportCSV(){
+    if(state.busy)return;state.busy=true;status('Preparando CSV…');
+    try{
+      const pack=await collect(),lines=['tabla,cantidad,json'];
+      for(const [key,rows] of Object.entries(pack.data))for(const row of rows)lines.push([key,1,JSON.stringify(row)].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));
+      download(`enb-respaldo-${new Date().toISOString().slice(0,10)}.csv`,lines.join('\r\n'),'text/csv;charset=utf-8');
+      status('CSV generado. Se conserva cada registro completo en una columna JSON. '+(pack.errors.length?'Advertencias: '+pack.errors.join(' | '):''));
+    }catch(e){status('No se pudo exportar: '+(e.message||e),true);}
+    finally{state.busy=false;}
+  }
+  function status(t,bad=false){const x=$('#bk-msg',root());if(x){x.hidden=false;x.textContent=t;x.dataset.error=bad?'1':'0';}}
+  function render(){
+    const r=root();if(!r)return;
+    r.innerHTML=`<section class="enb-module">
+      <header><h2>Copias de seguridad</h2><p>Descargá una copia de los datos accesibles de tu negocio.</p></header>
+      <div id="bk-msg" role="status" hidden></div>
+      <div class="enb-panel"><h3>Exportar información</h3><p>La exportación consulta los conjuntos de datos configurados en ENB2 y genera un archivo que podés guardar fuera de la aplicación.</p>
+        <button type="button" id="bk-json">Descargar respaldo JSON</button>
+        <button type="button" id="bk-csv">Descargar CSV</button>
+      </div>
+      <div class="enb-panel"><h3>Alcance y seguridad</h3><ul><li>Respeta el acceso permitido por Supabase/RLS.</li><li>Puede quedar incompleto si faltan tablas, permisos o mapeos en ENB2.</li><li>No incluye contraseñas, archivos de Storage ni una copia física de PostgreSQL.</li><li>La restauración está deshabilitada para evitar duplicar ventas, pagos o movimientos financieros.</li></ul></div>
+    </section>`;
+    $('#bk-json',r).addEventListener('click',exportJSON);$('#bk-csv',r).addEventListener('click',exportCSV);
+  }
+  window.ENBBackup={load:render,render,collect,validate};
+  document.addEventListener('DOMContentLoaded',()=>{if(root())render();});
+})();
+
+Archivo: modulos/06-10/invoicing.js
+
+/* invoicing.js | Módulo 06 — Facturación y comprobantes
+ * Independiente de ARCA: administra borradores y datos de comprobantes.
+ * No emite comprobantes fiscales ni afirma estar conectado a ARCA.
+ * Adaptador opcional: window.ENB_INVOICING_ADAPTER = { list, save, remove }.
+ */
+(function (root) {
+  'use strict';
+  const KEY = 'enb_invoices_drafts_v1';
+  const money = n => Math.round((Number(n) || 0) * 100) / 100;
+  const uid = () => (root.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+    'inv-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const readLocal = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; } };
+  const writeLocal = rows => localStorage.setItem(KEY, JSON.stringify(rows));
+  function validate(data) {
+    const errors = [];
+    if (!data || !String(data.customer || '').trim()) errors.push('Indicá el cliente.');
+    if (!Array.isArray(data.items) || !data.items.length) errors.push('Agregá al menos un concepto.');
+    (data.items || []).forEach((it, i) => {
+      if (!String(it.description || '').trim()) errors.push(`Concepto ${i + 1}: falta la descripción.`);
+      if (!(Number(it.quantity) > 0)) errors.push(`Concepto ${i + 1}: la cantidad debe ser mayor que cero.`);
+      if (Number(it.unitPrice) < 0 || !Number.isFinite(Number(it.unitPrice))) errors.push(`Concepto ${i + 1}: precio inválido.`);
+    });
+    return errors;
+  }
+  function calculate(data) {
+    const subtotal = money((data.items || []).reduce((s, it) => s + Number(it.quantity || 0) * Number(it.unitPrice || 0), 0));
+    const discount = Math.min(subtotal, Math.max(0, money(data.discount || 0)));
+    const tax = money(Math.max(0, subtotal - discount) * Math.max(0, Number(data.taxRate || 0)) / 100);
+    return { subtotal, discount, tax, total: money(subtotal - discount + tax) };
+  }
+  async function list() {
+    const a = root.ENB_INVOICING_ADAPTER;
+    return a && typeof a.list === 'function' ? await a.list() : readLocal();
+  }
+  async function save(data) {
+    const errors = validate(data);
+    if (errors.length) return { ok: false, errors };
+    const now = new Date().toISOString();
+    const invoice = {
+      id: data.id || uid(), customer: String(data.customer).trim(),
+      customerTaxId: String(data.customerTaxId || '').trim(),
+      kind: data.kind || 'presupuesto', status: data.status || 'borrador',
+      issueDate: data.issueDate || now.slice(0, 10), dueDate: data.dueDate || null,
+      currency: data.currency || 'ARS',
+      items: data.items.map(it => ({ description: String(it.description).trim(), quantity: Number(it.quantity), unitPrice: money(it.unitPrice) })),
+      ...calculate(data), notes: String(data.notes || '').trim(), updatedAt: now
+    };
+    const a = root.ENB_INVOICING_ADAPTER;
+    if (a && typeof a.save === 'function') return await a.save(invoice);
+    const rows = readLocal(), i = rows.findIndex(x => x.id === invoice.id);
+    if (i >= 0) rows[i] = invoice; else rows.unshift(invoice);
+    writeLocal(rows);
+    return { ok: true, data: invoice, storage: 'local-draft' };
+  }
+  async function remove(id) {
+    const a = root.ENB_INVOICING_ADAPTER;
+    if (a && typeof a.remove === 'function') return await a.remove(id);
+    writeLocal(readLocal().filter(x => x.id !== id));
+    return { ok: true, storage: 'local-draft' };
+  }
+  root.ENB_INVOICING = { validate, calculate, list, save, remove, version: '1.0.0' };
+})(window);
+
+Archivo: modulos/06-10/taxes.js
+
+/* taxes.js | Módulo 07 — Gestión impositiva
+ * Herramienta de organización y estimación. No calcula obligaciones fiscales oficiales.
+ * Adaptador opcional: window.ENB_TAXES_ADAPTER = { list, save, remove }.
+ */
+(function (root) {
+  'use strict';
+  const KEY = 'enb_tax_items_v1';
+  const uid = () => (root.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+    'tax-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; } };
+  const write = rows => localStorage.setItem(KEY, JSON.stringify(rows));
+  const TYPES = ['IVA', 'Ingresos Brutos', 'Monotributo', 'Ganancias', 'Tasa municipal', 'Retención', 'Percepción', 'Otro'];
+  function validate(x) {
+    const e = [];
+    if (!x || !String(x.title || '').trim()) e.push('El concepto es obligatorio.');
+    if (!x.dueDate || !/^\d{4}-\d{2}-\d{2}$/.test(x.dueDate)) e.push('Indicá un vencimiento válido.');
+    if (!Number.isFinite(Number(x.amount)) || Number(x.amount) < 0) e.push('El importe debe ser cero o mayor.');
+    if (x.status && !['pendiente', 'pagado', 'presentado', 'cancelado'].includes(x.status)) e.push('Estado no válido.');
+    return e;
+  }
+  async function list() {
+    const a = root.ENB_TAXES_ADAPTER;
+    return a && a.list ? await a.list() : read();
+  }
+  async function save(x) {
+    const errors = validate(x);
+    if (errors.length) return { ok: false, errors };
+    const row = { id: x.id || uid(), title: String(x.title).trim(), type: TYPES.includes(x.type) ? x.type : 'Otro',
+      period: String(x.period || '').trim(), dueDate: x.dueDate, amount: Math.round(Number(x.amount) * 100) / 100,
+      status: x.status || 'pendiente', notes: String(x.notes || '').trim(), updatedAt: new Date().toISOString() };
+    const a = root.ENB_TAXES_ADAPTER;
+    if (a && a.save) return await a.save(row);
+    const rows = read(), i = rows.findIndex(v => v.id === row.id);
+    if (i >= 0) rows[i] = row; else rows.unshift(row);
+    write(rows);
+    return { ok: true, data: row, storage: 'local-demo' };
+  }
+  async function remove(id) {
+    const a = root.ENB_TAXES_ADAPTER;
+    if (a && a.remove) return await a.remove(id);
+    write(read().filter(x => x.id !== id));
+    return { ok: true, storage: 'local-demo' };
+  }
+  function summary(rows, today = new Date().toISOString().slice(0, 10)) {
+    rows = rows || [];
+    return {
+      pending: rows.filter(x => x.status === 'pendiente'),
+      overdue: rows.filter(x => x.status === 'pendiente' && x.dueDate < today),
+      pendingAmount: rows.filter(x => x.status === 'pendiente').reduce((s, x) => s + Number(x.amount || 0), 0)
+    };
+  }
+  root.ENB_TAXES = { TYPES, validate, list, save, remove, summary, version: '1.0.0' };
+})(window);
+
+Archivo: modulos/06-10/deliveries.js
+
+/* deliveries.js | Módulo 08 — Entregas y repartos
+ * Gestiona el ciclo logístico sin asumir tablas existentes.
+ * Adaptador opcional: window.ENB_DELIVERIES_ADAPTER = { list, save, remove }.
+ */
+(function (root) {
+  'use strict';
+  const KEY = 'enb_deliveries_v1';
+  const STATUSES = ['pendiente', 'preparando', 'asignado', 'en_camino', 'entregado', 'fallido', 'cancelado'];
+  const uid = () => (root.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+    'del-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; } };
+  const write = rows => localStorage.setItem(KEY, JSON.stringify(rows));
+  function validate(x) {
+    const e = [];
+    if (!x || !String(x.recipient || '').trim()) e.push('Falta el destinatario.');
+    if (!String(x.address || '').trim()) e.push('Falta la dirección de entrega.');
+    if (x.status && !STATUSES.includes(x.status)) e.push('Estado de entrega no válido.');
+    if (x.deliveryDate && !/^\d{4}-\d{2}-\d{2}$/.test(x.deliveryDate)) e.push('Fecha de entrega no válida.');
+    if (Number(x.cost || 0) < 0) e.push('El costo no puede ser negativo.');
+    return e;
+  }
+  async function list() {
+    const a = root.ENB_DELIVERIES_ADAPTER;
+    return a && a.list ? await a.list() : read();
+  }
+  async function save(x) {
+    const errors = validate(x);
+    if (errors.length) return { ok: false, errors };
+    const row = { id: x.id || uid(), orderId: x.orderId || null, recipient: String(x.recipient).trim(),
+      phone: String(x.phone || '').trim(), address: String(x.address).trim(),
+      deliveryDate: x.deliveryDate || null, timeWindow: String(x.timeWindow || '').trim(),
+      courier: String(x.courier || '').trim(), status: x.status || 'pendiente',
+      cost: Math.round(Number(x.cost || 0) * 100) / 100, notes: String(x.notes || '').trim(),
+      deliveredAt: x.status === 'entregado' ? (x.deliveredAt || new Date().toISOString()) : (x.deliveredAt || null),
+      updatedAt: new Date().toISOString() };
+    const a = root.ENB_DELIVERIES_ADAPTER;
+    if (a && a.save) return await a.save(row);
+    const rows = read(), i = rows.findIndex(v => v.id === row.id);
+    if (i >= 0) rows[i] = row; else rows.unshift(row);
+    write(rows);
+    return { ok: true, data: row, storage: 'local-demo' };
+  }
+  async function setStatus(id, status) {
+    if (!STATUSES.includes(status)) return { ok: false, errors: ['Estado no válido.'] };
+    const rows = await list(), row = rows.find(x => x.id === id);
+    if (!row) return { ok: false, errors: ['No se encontró la entrega.'] };
+    return save({ ...row, status, deliveredAt: status === 'entregado' ? new Date().toISOString() : row.deliveredAt });
+  }
+  async function remove(id) {
+    const a = root.ENB_DELIVERIES_ADAPTER;
+    if (a && a.remove) return await a.remove(id);
+    write(read().filter(x => x.id !== id));
+    return { ok: true, storage: 'local-demo' };
+  }
+  root.ENB_DELIVERIES = { STATUSES, validate, list, save, setStatus, remove, version: '1.0.0' };
+})(window);
+
+Archivo: modulos/06-10/cash-flow.js
+
+/* cash-flow.js | Módulo 09 — Flujo de fondos
+ * Proyecciones informativas basadas en movimientos provistos por el llamador.
+ * No consulta ni escribe directamente en tablas financieras.
+ */
+(function (root) {
+  'use strict';
+  const money = n => Math.round((Number(n) || 0) * 100) / 100;
+  function normalize(m) {
+    if (!m || !['ingreso', 'egreso'].includes(m.type)) throw new Error('Cada movimiento debe tener type ingreso o egreso.');
+    const amount = Number(m.amount);
+    if (!Number.isFinite(amount) || amount < 0) throw new Error('Importe inválido en movimiento.');
+    if (!m.date || !/^\d{4}-\d{2}-\d{2}$/.test(m.date)) throw new Error('Fecha inválida en movimiento.');
+    return { date: m.date, type: m.type, amount, label: String(m.label || m.description || 'Movimiento') };
+  }
+  function project(movements, options = {}) {
+    const opening = Number(options.openingBalance || 0);
+    if (!Number.isFinite(opening)) throw new Error('Saldo inicial inválido.');
+    const days = Math.max(1, Math.min(366, Number(options.days || 30)));
+    const start = new Date((options.startDate || new Date().toISOString().slice(0, 10)) + 'T00:00:00');
+    if (Number.isNaN(start.getTime())) throw new Error('Fecha inicial inválida.');
+    const map = new Map();
+    (movements || []).map(normalize).forEach(m => {
+      const k = m.date;
+      const v = map.get(k) || { income: 0, expense: 0, items: 0 };
+      if (m.type === 'ingreso') v.income += m.amount; else v.expense += m.amount;
+      v.items++;
+      map.set(k, v);
+    });
+    const result = [];
+    let balance = opening;
+    for (let i = 0; i < days; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const key = d.toISOString().slice(0, 10), v = map.get(key) || { income: 0, expense: 0, items: 0 };
+      balance += v.income - v.expense;
+      result.push({ date: key, income: money(v.income), expense: money(v.expense), net: money(v.income - v.expense), balance: money(balance), movements: v.items });
+    }
+    return { openingBalance: money(opening), closingBalance: money(balance),
+      totalIncome: money(result.reduce((s, x) => s + x.income, 0)),
+      totalExpense: money(result.reduce((s, x) => s + x.expense, 0)), days: result };
+  }
+  function compare(actual, budget) {
+    const a = Number(actual || 0), b = Number(budget || 0);
+    return { actual: money(a), budget: money(b), difference: money(a - b),
+      usagePercent: b > 0 ? money(a / b * 100) : null };
+  }
+  root.ENB_CASH_FLOW = { project, compare, normalize, version: '1.0.0' };
+})(window);
+
+Archivo: modulos/06-10/budgets.js
+
+/* budgets.js | Módulo 10 — Presupuestos
+ * Registra presupuestos por período/categoría en almacenamiento local de demostración.
+ * Adaptador opcional: window.ENB_BUDGETS_ADAPTER = { list, save, remove }.
+ */
+(function (root) {
+  'use strict';
+  const KEY = 'enb_budgets_v1';
+  const uid = () => (root.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+    'bud-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; } };
+  const write = rows => localStorage.setItem(KEY, JSON.stringify(rows));
+  function validate(x) {
+    const e = [];
+    if (!x || !String(x.name || '').trim()) e.push('El presupuesto necesita un nombre.');
+    if (!x.period || !/^\d{4}-(0[1-9]|1[0-2])$/.test(x.period)) e.push('El período debe tener formato AAAA-MM.');
+    if (!Number.isFinite(Number(x.limit)) || Number(x.limit) < 0) e.push('El límite debe ser cero o mayor.');
+    return e;
+  }
+  async function list() {
+    const a = root.ENB_BUDGETS_ADAPTER;
+    return a && a.list ? await a.list() : read();
+  }
+  async function save(x) {
+    const errors = validate(x);
+    if (errors.length) return { ok: false, errors };
+    const row = { id: x.id || uid(), name: String(x.name).trim(), period: x.period,
+      category: String(x.category || 'General').trim(), limit: Math.round(Number(x.limit) * 100) / 100,
+      notes: String(x.notes || '').trim(), updatedAt: new Date().toISOString() };
+    const a = root.ENB_BUDGETS_ADAPTER;
+    if (a && a.save) return await a.save(row);
+    const rows = read(), i = rows.findIndex(v => v.id === row.id);
+    if (i >= 0) rows[i] = row; else rows.unshift(row);
+    write(rows);
+    return { ok: true, data: row, storage: 'local-demo' };
+  }
+  async function remove(id) {
+    const a = root.ENB_BUDGETS_ADAPTER;
+    if (a && a.remove) return await a.remove(id);
+    write(read().filter(x => x.id !== id));
+    return { ok: true, storage: 'local-demo' };
+  }
+  function evaluate(budget, expenses) {
+    const used = (expenses || []).filter(x =>
+      (!budget.category || budget.category === 'General' || x.category === budget.category) &&
+      String(x.date || x.expense_date || '').slice(0, 7) === budget.period &&
+      !['anulado', 'void', 'cancelado'].includes(String(x.status || '').toLowerCase())
+    ).reduce((s, x) => s + Number(x.amount || 0), 0);
+    const limit = Number(budget.limit || 0);
+    return { used: Math.round(used * 100) / 100, limit,
+      remaining: Math.round((limit - used) * 100) / 100,
+      usagePercent: limit > 0 ? Math.round(used / limit * 10000) / 100 : null,
+      exceeded: used > limit };
+  }
+  root.ENB_BUDGETS = { validate, list, save, remove, evaluate, version: '1.0.0' };
+})(window);
+
+Archivo: modulos/11-15/returns.js
+
+/* returns.js | Módulo 11 — Devoluciones y cambios
+ * Registra solicitudes y resoluciones. No modifica stock ni caja por sí solo:
+ * la confirmación debe integrarse luego mediante RPC transaccional.
+ * Adaptador: window.ENB_RETURNS_ADAPTER = { list, save, remove }.
+ */
+(function (w) {
+  'use strict';
+  const KEY='enb_returns_v1', STATES=['solicitada','aprobada','rechazada','recibida','reembolsada','cambiada'];
+  const uid=()=>w.crypto?.randomUUID?.() || 'ret-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}};
+  const write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+  function validate(x){
+    const e=[];
+    if(!x?.reason?.trim())e.push('Indicá el motivo de la devolución.');
+    if(!x?.saleId && !x?.reference) e.push('Indicá la venta o referencia asociada.');
+    if(!Array.isArray(x?.items)||!x.items.length)e.push('Agregá al menos un artículo.');
+    (x.items||[]).forEach((v,i)=>{if(!v.productId&&!v.name)e.push(`Artículo ${i+1}: falta identificar el producto.`);if(!(Number(v.quantity)>0))e.push(`Artículo ${i+1}: cantidad inválida.`);if(Number(v.amount||0)<0)e.push(`Artículo ${i+1}: importe inválido.`)});
+    if(x.status&&!STATES.includes(x.status))e.push('Estado no válido.');
+    return e;
+  }
+  async function list(){const a=w.ENB_RETURNS_ADAPTER;return a?.list?await a.list():read()}
+  async function save(x){
+    const errors=validate(x);if(errors.length)return{ok:false,errors};
+    const row={id:x.id||uid(),saleId:x.saleId||null,reference:String(x.reference||'').trim(),
+      customer:String(x.customer||'').trim(),reason:String(x.reason).trim(),
+      items:x.items.map(v=>({productId:v.productId||null,name:String(v.name||'').trim(),quantity:Number(v.quantity),amount:Number(v.amount||0)})),
+      total:Math.round(x.items.reduce((s,v)=>s+Number(v.quantity)*Number(v.amount||0),0)*100)/100,
+      status:x.status||'solicitada',resolution:String(x.resolution||'').trim(),createdAt:x.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+    const a=w.ENB_RETURNS_ADAPTER;if(a?.save)return a.save(row);
+    const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);
+    return{ok:true,data:row,storage:'local-demo',warning:'La confirmación no ajusta stock ni caja automáticamente.'};
+  }
+  async function setStatus(id,status,resolution=''){if(!STATES.includes(status))return{ok:false,errors:['Estado no válido.']};const row=(await list()).find(x=>x.id===id);if(!row)return{ok:false,errors:['No se encontró la devolución.']};return save({...row,status,resolution})}
+  async function remove(id){const a=w.ENB_RETURNS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+  w.ENB_RETURNS={STATES,validate,list,save,setStatus,remove,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/11-15/appointments.js
+
+/* appointments.js | Módulo 12 — Turnos y reservas
+ * Agenda general para comercios y servicios.
+ * Adaptador: window.ENB_APPOINTMENTS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_appointments_v1',STATES=['reservado','confirmado','en_curso','completado','ausente','cancelado'];
+ const uid=()=>w.crypto?.randomUUID?.()||'apt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ function validate(x){const e=[];if(!x?.title?.trim())e.push('El título es obligatorio.');if(!x?.date||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))e.push('Fecha inválida.');if(!x?.startTime||!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.startTime))e.push('Hora de inicio inválida.');if(x.endTime&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.endTime))e.push('Hora de finalización inválida.');if(x.status&&!STATES.includes(x.status))e.push('Estado no válido.');return e}
+ async function list(from,to){const a=w.ENB_APPOINTMENTS_ADAPTER;const rows=a?.list?await a.list():read();return rows.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to)).sort((a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime))}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),title:x.title.trim(),customer:String(x.customer||'').trim(),phone:String(x.phone||'').trim(),date:x.date,startTime:x.startTime,endTime:x.endTime||'',status:x.status||'reservado',service:String(x.service||'').trim(),notes:String(x.notes||'').trim(),updatedAt:new Date().toISOString()};const a=w.ENB_APPOINTMENTS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.push(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_APPOINTMENTS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function availability(rows,date,start,end,ignoreId){return !(rows||[]).some(x=>x.id!==ignoreId&&x.date===date&&!['cancelado','ausente'].includes(x.status)&&x.startTime<end&&(x.endTime||x.startTime)>start)}
+ w.ENB_APPOINTMENTS={STATES,validate,list,save,remove,availability,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/11-15/tasks.js
+
+/* tasks.js | Módulo 13 — Tareas y actividades
+ * Tareas internas, responsables, prioridades y vencimientos.
+ * Adaptador: window.ENB_TASKS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_tasks_v1',PRIORITIES=['baja','normal','alta','urgente'],STATES=['pendiente','en_progreso','bloqueada','completada','cancelada'];
+ const uid=()=>w.crypto?.randomUUID?.()||'tsk-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ function validate(x){const e=[];if(!x?.title?.trim())e.push('Escribí un título para la tarea.');if(x.dueDate&&!/^\d{4}-\d{2}-\d{2}$/.test(x.dueDate))e.push('Fecha de vencimiento inválida.');if(x.priority&&!PRIORITIES.includes(x.priority))e.push('Prioridad no válida.');if(x.status&&!STATES.includes(x.status))e.push('Estado no válido.');return e}
+ async function list(){const a=w.ENB_TASKS_ADAPTER;const rows=a?.list?await a.list():read();return rows.sort((x,y)=>(x.dueDate||'9999').localeCompare(y.dueDate||'9999'))}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),title:x.title.trim(),description:String(x.description||'').trim(),assignee:String(x.assignee||'').trim(),priority:x.priority||'normal',status:x.status||'pendiente',dueDate:x.dueDate||null,completedAt:x.status==='completada'?(x.completedAt||new Date().toISOString()):null,updatedAt:new Date().toISOString()};const a=w.ENB_TASKS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_TASKS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function summary(rows,today=new Date().toISOString().slice(0,10)){return{open:rows.filter(x=>['pendiente','en_progreso','bloqueada'].includes(x.status)).length,overdue:rows.filter(x=>x.dueDate&&x.dueDate<today&&!['completada','cancelada'].includes(x.status)),urgent:rows.filter(x=>x.priority==='urgente'&&!['completada','cancelada'].includes(x.status))}}
+ w.ENB_TASKS={PRIORITIES,STATES,validate,list,save,remove,summary,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/11-15/notifications.js
+
+/* notifications.js | Módulo 14 — Centro de notificaciones
+ * Bandeja local y utilidades de lectura. No envía push ni WhatsApp.
+ * Adaptador: window.ENB_NOTIFICATIONS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_notifications_v1';
+ const uid=()=>w.crypto?.randomUUID?.()||'ntf-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ async function list(){const a=w.ENB_NOTIFICATIONS_ADAPTER;const rows=a?.list?await a.list():read();return rows.sort((x,y)=>y.createdAt.localeCompare(x.createdAt))}
+ async function push(x){if(!x?.title?.trim())return{ok:false,errors:['El título es obligatorio.']};const row={id:x.id||uid(),title:x.title.trim(),message:String(x.message||'').trim(),type:x.type||'info',read:false,link:x.link||null,createdAt:new Date().toISOString()};const a=w.ENB_NOTIFICATIONS_ADAPTER;if(a?.save)return a.save(row);const rows=read();rows.unshift(row);write(rows.slice(0,500));return{ok:true,data:row,storage:'local-demo'}}
+ async function markRead(id,value=true){const rows=await list(),row=rows.find(x=>x.id===id);if(!row)return{ok:false,errors:['Notificación inexistente.']};row.read=!!value;const a=w.ENB_NOTIFICATIONS_ADAPTER;if(a?.save)return a.save(row);write(rows);return{ok:true}}
+ async function markAllRead(){const rows=await list();for(const r of rows)r.read=true;const a=w.ENB_NOTIFICATIONS_ADAPTER;if(a?.save){for(const r of rows)await a.save(r)}else write(rows);return{ok:true,count:rows.length}}
+ async function remove(id){const a=w.ENB_NOTIFICATIONS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ async function unreadCount(){return(await list()).filter(x=>!x.read).length}
+ w.ENB_NOTIFICATIONS={list,push,markRead,markAllRead,remove,unreadCount,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/11-15/documents.js
+
+/* documents.js | Módulo 15 — Documentos y archivos del negocio
+ * Guarda metadatos y referencias; no sube archivos a la nube por sí solo.
+ * Adaptador: window.ENB_DOCUMENTS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_documents_meta_v1';
+ const uid=()=>w.crypto?.randomUUID?.()||'doc-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ function validate(x){const e=[];if(!x?.name?.trim())e.push('El nombre del documento es obligatorio.');if(x.size!=null&&Number(x.size)<0)e.push('Tamaño inválido.');if(x.url&&!/^https:\/\//i.test(x.url))e.push('La referencia remota debe usar HTTPS.');return e}
+ async function list(category){const a=w.ENB_DOCUMENTS_ADAPTER;const rows=a?.list?await a.list():read();return category?rows.filter(x=>x.category===category):rows}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),name:x.name.trim(),category:String(x.category||'general'),mimeType:String(x.mimeType||''),size:Number(x.size||0),url:x.url||null,relatedType:x.relatedType||null,relatedId:x.relatedId||null,notes:String(x.notes||'').trim(),createdAt:x.createdAt||new Date().toISOString()};const a=w.ENB_DOCUMENTS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-metadata'}}
+ async function remove(id){const a=w.ENB_DOCUMENTS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true,warning:'Se eliminó el registro local; no se borra ningún archivo remoto.'}}
+ w.ENB_DOCUMENTS={validate,list,save,remove,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/16-20/price-lists.js
+
+/* price-lists.js | Módulo 16 — Listas de precios
+ * Administra listas alternativas y precios por producto.
+ * No altera products.price ni las ventas existentes.
+ * Adaptador: window.ENB_PRICE_LISTS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_price_lists_v1';
+ const uid=()=>w.crypto?.randomUUID?.()||'pl-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ const round=n=>Math.round((Number(n)||0)*100)/100;
+ function validate(x){const e=[];if(!x?.name?.trim())e.push('La lista necesita un nombre.');if(x.validFrom&&!/^\d{4}-\d{2}-\d{2}$/.test(x.validFrom))e.push('Fecha inicial inválida.');if(x.validTo&&!/^\d{4}-\d{2}-\d{2}$/.test(x.validTo))e.push('Fecha final inválida.');if(x.validFrom&&x.validTo&&x.validTo<x.validFrom)e.push('La fecha final no puede ser anterior a la inicial.');if(x.items&&!Array.isArray(x.items))e.push('Los precios deben ser una lista.');(x.items||[]).forEach((v,i)=>{if(!v.productId)e.push(`Precio ${i+1}: falta el producto.`);if(!Number.isFinite(Number(v.price))||Number(v.price)<0)e.push(`Precio ${i+1}: importe inválido.`)});return e}
+ async function list(){const a=w.ENB_PRICE_LISTS_ADAPTER;return a?.list?await a.list():read()}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),name:x.name.trim(),description:String(x.description||'').trim(),currency:x.currency||'ARS',validFrom:x.validFrom||null,validTo:x.validTo||null,active:x.active!==false,items:(x.items||[]).map(v=>({productId:v.productId,price:round(v.price)})),updatedAt:new Date().toISOString()};const a=w.ENB_PRICE_LISTS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_PRICE_LISTS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function priceFor(list,productId,fallback){const v=(list?.items||[]).find(x=>x.productId===productId);return v?Number(v.price):Number(fallback||0)}
+ w.ENB_PRICE_LISTS={validate,list,save,remove,priceFor,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/16-20/commissions.js
+
+/* commissions.js | Módulo 17 — Comisiones
+ * Calcula comisiones sobre operaciones que entrega el llamador.
+ * No crea pagos ni modifica ventas/empleados.
+ * Adaptador opcional para reglas: window.ENB_COMMISSIONS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_commission_rules_v1',KINDS=['porcentaje','fijo_por_venta'];
+ const uid=()=>w.crypto?.randomUUID?.()||'com-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ function validate(x){const e=[];if(!x?.name?.trim())e.push('La regla necesita un nombre.');if(!KINDS.includes(x.kind||'porcentaje'))e.push('Tipo de comisión inválido.');if(!Number.isFinite(Number(x.value))||Number(x.value)<0)e.push('Valor inválido.');if((x.kind||'porcentaje')==='porcentaje'&&Number(x.value)>100)e.push('El porcentaje no puede superar 100.');return e}
+ async function list(){const a=w.ENB_COMMISSIONS_ADAPTER;return a?.list?await a.list():read()}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),name:x.name.trim(),kind:x.kind||'porcentaje',value:Number(x.value),employeeId:x.employeeId||null,active:x.active!==false,updatedAt:new Date().toISOString()};const a=w.ENB_COMMISSIONS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_COMMISSIONS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function calculate(sale,rule){const base=Number(sale?.commissionableAmount??sale?.total??0);if(!Number.isFinite(base)||base<0)throw new Error('Importe de venta inválido.');const amount=rule.kind==='fijo_por_venta'?Number(rule.value):base*Number(rule.value)/100;return Math.round(amount*100)/100}
+ function report(sales,rules){return(sales||[]).map(s=>{const rule=(rules||[]).find(r=>r.id===s.commissionRuleId&&r.active!==false);return{id:s.id,employeeId:s.employeeId||rule?.employeeId||null,amount:rule?calculate(s,rule):0,ruleId:rule?.id||null}})}
+ w.ENB_COMMISSIONS={KINDS,validate,list,save,remove,calculate,report,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/16-20/shifts.js
+
+/* shifts.js | Módulo 18 — Turnos y horarios del personal
+ * Registro de turnos planificados y marcaciones simples.
+ * No autentica empleados ni reemplaza control horario legal.
+ * Adaptador: window.ENB_SHIFTS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_staff_shifts_v1',STATES=['programado','iniciado','finalizado','ausente','cancelado'];
+ const uid=()=>w.crypto?.randomUUID?.()||'shf-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ const validTime=x=>/^([01]\d|2[0-3]):[0-5]\d$/.test(x||'');
+ function validate(x){const e=[];if(!x?.employeeId)e.push('Seleccioná un empleado.');if(!x?.date||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))e.push('Fecha inválida.');if(!validTime(x.startTime)||!validTime(x.endTime))e.push('Indicá horarios válidos.');if(validTime(x.startTime)&&validTime(x.endTime)&&x.endTime<=x.startTime)e.push('La hora final debe ser posterior a la inicial.');if(x.status&&!STATES.includes(x.status))e.push('Estado inválido.');return e}
+ async function list(from,to){const a=w.ENB_SHIFTS_ADAPTER;const rows=a?.list?await a.list():read();return rows.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to)).sort((a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime))}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),employeeId:x.employeeId,date:x.date,startTime:x.startTime,endTime:x.endTime,status:x.status||'programado',breakMinutes:Math.max(0,Number(x.breakMinutes||0)),notes:String(x.notes||'').trim(),clockIn:x.clockIn||null,clockOut:x.clockOut||null,updatedAt:new Date().toISOString()};const a=w.ENB_SHIFTS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.push(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function mark(id,kind,at=new Date().toISOString()){if(!['clockIn','clockOut'].includes(kind))return{ok:false,errors:['Marcación inválida.']};const row=(await list()).find(x=>x.id===id);if(!row)return{ok:false,errors:['Turno inexistente.']};return save({...row,[kind]:at,status:kind==='clockIn'?'iniciado':'finalizado'})}
+ async function remove(id){const a=w.ENB_SHIFTS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function hours(shift){if(!shift.clockIn||!shift.clockOut)return null;const ms=new Date(shift.clockOut)-new Date(shift.clockIn);return ms>0?Math.max(0,ms/3600000-Number(shift.breakMinutes||0)/60):null}
+ w.ENB_SHIFTS={STATES,validate,list,save,mark,remove,hours,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/16-20/recurring-expenses.js
+
+/* recurring-expenses.js | Módulo 19 — Gastos recurrentes
+ * Define plantillas y genera ocurrencias propuestas; no crea gastos reales automáticamente.
+ * Adaptador: window.ENB_RECURRING_EXPENSES_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_recurring_expenses_v1',FREQ=['semanal','mensual','anual'];
+ const uid=()=>w.crypto?.randomUUID?.()||'rex-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ function validate(x){const e=[];if(!x?.description?.trim())e.push('La descripción es obligatoria.');if(!FREQ.includes(x.frequency))e.push('Frecuencia inválida.');if(!Number.isFinite(Number(x.amount))||Number(x.amount)<0)e.push('Importe inválido.');if(!x.startDate||!/^\d{4}-\d{2}-\d{2}$/.test(x.startDate))e.push('Fecha inicial inválida.');if(x.endDate&&x.endDate<x.startDate)e.push('La fecha final es anterior al inicio.');return e}
+ async function list(){const a=w.ENB_RECURRING_EXPENSES_ADAPTER;return a?.list?await a.list():read()}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),description:x.description.trim(),category:String(x.category||'General'),amount:Math.round(Number(x.amount)*100)/100,frequency:x.frequency,dayOfMonth:Math.min(31,Math.max(1,Number(x.dayOfMonth||1))),startDate:x.startDate,endDate:x.endDate||null,active:x.active!==false,notes:String(x.notes||'').trim(),updatedAt:new Date().toISOString()};const a=w.ENB_RECURRING_EXPENSES_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_RECURRING_EXPENSES_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function occurrences(rule,from,to){const out=[];if(!rule.active)return out;let d=new Date(rule.startDate+'T12:00:00'),end=new Date(to+'T12:00:00');const stop=rule.endDate?new Date(rule.endDate+'T12:00:00'):end;for(let guard=0;d<=end&&d<=stop&&guard<500;guard++){if(d>=new Date(from+'T00:00:00'))out.push({ruleId:rule.id,date:d.toISOString().slice(0,10),description:rule.description,amount:rule.amount,category:rule.category});if(rule.frequency==='semanal')d.setDate(d.getDate()+7);else if(rule.frequency==='mensual'){const day=rule.dayOfMonth||1;d.setMonth(d.getMonth()+1,1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setFullYear(d.getFullYear()+1)}return out}
+ w.ENB_RECURRING_EXPENSES={FREQ,validate,list,save,remove,occurrences,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/16-20/product-bundles.js
+
+/* product-bundles.js | Módulo 20 — Combos y kits
+ * Define paquetes compuestos y calcula su precio/costo teórico.
+ * No descuenta inventario: la venta de combos deberá resolverse en una RPC atómica.
+ * Adaptador: window.ENB_PRODUCT_BUNDLES_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_product_bundles_v1';
+ const uid=()=>w.crypto?.randomUUID?.()||'kit-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ const round=n=>Math.round((Number(n)||0)*100)/100;
+ function validate(x){const e=[];if(!x?.name?.trim())e.push('El combo necesita un nombre.');if(!Array.isArray(x.components)||!x.components.length)e.push('Agregá al menos un producto.');(x.components||[]).forEach((v,i)=>{if(!v.productId)e.push(`Componente ${i+1}: falta el producto.`);if(!(Number(v.quantity)>0))e.push(`Componente ${i+1}: cantidad inválida.`)});if(x.price!=null&&(!Number.isFinite(Number(x.price))||Number(x.price)<0))e.push('Precio del combo inválido.');return e}
+ async function list(){const a=w.ENB_PRODUCT_BUNDLES_ADAPTER;return a?.list?await a.list():read()}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),name:x.name.trim(),sku:String(x.sku||'').trim(),components:x.components.map(v=>({productId:v.productId,quantity:Number(v.quantity),unitCost:Math.max(0,Number(v.unitCost||0))})),price:round(x.price||0),active:x.active!==false,notes:String(x.notes||'').trim(),updatedAt:new Date().toISOString()};const a=w.ENB_PRODUCT_BUNDLES_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_PRODUCT_BUNDLES_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function calculate(bundle){const cost=round((bundle.components||[]).reduce((s,v)=>s+Number(v.quantity)*Number(v.unitCost||0),0));const price=Number(bundle.price||0);return{cost,price,profit:round(price-cost),margin:price>0?round((price-cost)/price*100):null}}
+ w.ENB_PRODUCT_BUNDLES={validate,list,save,remove,calculate,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/21-25/whatsapp.js
+
+/* whatsapp.js | Módulo 21 — Herramientas de WhatsApp
+ * Genera enlaces wa.me y textos listos para compartir.
+ * No envía mensajes automáticamente ni requiere credenciales de WhatsApp Business.
+ */
+(function(w){
+ 'use strict';
+ const digits=v=>String(v||'').replace(/\D/g,'');
+ function buildUrl(phone,message){
+   const p=digits(phone);
+   if(!p)return{ok:false,error:'Falta el teléfono del destinatario.'};
+   // wa.me requiere código de país y número, sin +, espacios ni símbolos.
+   if(p.length<10||p.length>15)return{ok:false,error:'El teléfono debe incluir código de país. Ejemplo Argentina: 54911XXXXXXXX.'};
+   return{ok:true,url:'https://wa.me/'+p+'?text='+encodeURIComponent(String(message||''))};
+ }
+ function templates(){
+   return {
+     order:(name,number,total)=>`Hola ${name||''}, te contactamos por tu pedido ${number||''}. Total: ${total||'a confirmar'}. ¡Gracias por tu compra!`,
+     payment:(name,amount,due)=>`Hola ${name||''}, te recordamos que tenés un pago pendiente de ${amount||''}${due?' con vencimiento '+due:''}. Si ya abonaste, desestimá este mensaje. ¡Gracias!`,
+     ready:(name,number)=>`Hola ${name||''}, ¡tu pedido ${number||''} ya está listo!`,
+     promotion:(name,detail)=>`¡Hola ${name||''}! Tenemos una promoción para vos: ${detail||''}. Consultanos para más información.`,
+     thanks:(name)=>`¡Gracias ${name||''} por tu compra! Esperamos volver a verte pronto.`
+   };
+ }
+ function open(phone,message){const r=buildUrl(phone,message);if(!r.ok)return r;w.open(r.url,'_blank','noopener,noreferrer');return{ok:true,url:r.url}}
+ w.ENB_WHATSAPP={buildUrl,templates,open,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/21-25/customer-portal.js
+
+/* customer-portal.js | Módulo 22 — Portal de clientes (capa de acceso)
+ * Proporciona funciones para preparar una vista limitada de pedidos y saldos.
+ * IMPORTANTE: el portal real requiere autenticación de cliente y RLS en servidor.
+ * Nunca publicar datos privados mediante un token adivinable o consultas sin sesión.
+ * Adaptador esperado: window.ENB_CUSTOMER_PORTAL_ADAPTER = { getMyProfile, listMyOrders, getMyBalance }.
+ */
+(function(w){
+ 'use strict';
+ const safeText=v=>String(v??'');
+ function requireAdapter(){
+   const a=w.ENB_CUSTOMER_PORTAL_ADAPTER;
+   if(!a||typeof a.getMyProfile!=='function'||typeof a.listMyOrders!=='function')
+     throw new Error('El portal requiere un adaptador conectado a autenticación y consultas seguras del cliente.');
+   return a;
+ }
+ async function profile(){const a=requireAdapter();return a.getMyProfile()}
+ async function orders(){const a=requireAdapter();const rows=await a.listMyOrders();return(Array.isArray(rows)?rows:[]).map(x=>({
+   id:safeText(x.id),number:safeText(x.number||x.order_number||x.id),
+   date:x.created_at||x.date||null,status:safeText(x.status),
+   total:Number(x.total||0),deliveryDate:x.delivery_date||null
+ }))}
+ async function balance(){const a=requireAdapter();if(typeof a.getMyBalance!=='function')throw new Error('El adaptador no ofrece consulta de saldo.');const v=await a.getMyBalance();return{amount:Number(v?.amount||0),currency:v?.currency||'ARS',updatedAt:v?.updatedAt||null}}
+ async function overview(){const [p,o,b]=await Promise.all([profile(),orders(),balance()]);return{profile:p,orders:o,balance:b}}
+ w.ENB_CUSTOMER_PORTAL={profile,orders,balance,overview,version:'1.0.0',requiresServerAuth:true};
+})(window);
+
+Archivo: modulos/21-25/suppliers-portal.js
+
+/* suppliers-portal.js | Módulo 23 — Portal de proveedores (capa de acceso)
+ * Permite consultar y preparar intercambios con proveedores.
+ * No habilita acceso público: autenticación individual + RLS son obligatorias.
+ * Adaptador: window.ENB_SUPPLIERS_PORTAL_ADAPTER = { getMyProfile, listMyPurchaseOrders, submitDocument }.
+ */
+(function(w){
+ 'use strict';
+ function adapter(){
+   const a=w.ENB_SUPPLIERS_PORTAL_ADAPTER;
+   if(!a||typeof a.getMyProfile!=='function'||typeof a.listMyPurchaseOrders!=='function')
+     throw new Error('Configurá un adaptador autenticado con permisos limitados al proveedor.');
+   return a;
+ }
+ async function profile(){return adapter().getMyProfile()}
+ async function purchaseOrders(){const rows=await adapter().listMyPurchaseOrders();return(Array.isArray(rows)?rows:[]).map(x=>({
+   id:String(x.id),number:String(x.number||x.id),date:x.created_at||x.date||null,
+   status:String(x.status||''),total:Number(x.total||0),expectedDate:x.expected_date||null
+ }))}
+ async function submitDocument(data){
+   if(!data||!data.name||!data.fileReference)return{ok:false,errors:['Indicá el nombre y la referencia segura del documento.']};
+   const a=adapter();
+   if(typeof a.submitDocument!=='function')return{ok:false,errors:['La carga documental no está habilitada.']};
+   // fileReference debe ser una referencia privada validada por el servidor, no una URL pública arbitraria.
+   return a.submitDocument({name:String(data.name).trim(),fileReference:String(data.fileReference),purchaseOrderId:data.purchaseOrderId||null,notes:String(data.notes||'').trim()});
+ }
+ async function overview(){const [p,o]=await Promise.all([profile(),purchaseOrders()]);return{profile:p,purchaseOrders:o}}
+ w.ENB_SUPPLIERS_PORTAL={profile,purchaseOrders,submitDocument,overview,version:'1.0.0',requiresServerAuth:true};
+})(window);
+
+Archivo: modulos/21-25/sales-goals.js
+
+/* sales-goals.js | Módulo 24 — Objetivos comerciales
+ * Administra metas y calcula avance con ventas que proporciona el llamador.
+ * Adaptador: window.ENB_SALES_GOALS_ADAPTER = { list, save, remove }.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_sales_goals_v1',PERIODS=['diario','semanal','mensual','anual'];
+ const uid=()=>w.crypto?.randomUUID?.()||'goal-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}},write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ const round=n=>Math.round((Number(n)||0)*100)/100;
+ function validate(x){const e=[];if(!x?.name?.trim())e.push('El objetivo necesita un nombre.');if(!PERIODS.includes(x.period))e.push('Período inválido.');if(!Number.isFinite(Number(x.target))||Number(x.target)<=0)e.push('La meta debe ser mayor que cero.');if(x.startDate&&!/^\d{4}-\d{2}-\d{2}$/.test(x.startDate))e.push('Fecha inicial inválida.');if(x.endDate&&!/^\d{4}-\d{2}-\d{2}$/.test(x.endDate))e.push('Fecha final inválida.');if(x.startDate&&x.endDate&&x.endDate<x.startDate)e.push('La fecha final no puede ser anterior a la inicial.');return e}
+ async function list(){const a=w.ENB_SALES_GOALS_ADAPTER;return a?.list?await a.list():read()}
+ async function save(x){const errors=validate(x);if(errors.length)return{ok:false,errors};const row={id:x.id||uid(),name:x.name.trim(),period:x.period,target:round(x.target),metric:x.metric||'revenue',startDate:x.startDate||null,endDate:x.endDate||null,employeeId:x.employeeId||null,active:x.active!==false,createdAt:x.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};const a=w.ENB_SALES_GOALS_ADAPTER;if(a?.save)return a.save(row);const rows=read(),i=rows.findIndex(v=>v.id===row.id);if(i<0)rows.unshift(row);else rows[i]=row;write(rows);return{ok:true,data:row,storage:'local-demo'}}
+ async function remove(id){const a=w.ENB_SALES_GOALS_ADAPTER;if(a?.remove)return a.remove(id);write(read().filter(x=>x.id!==id));return{ok:true}}
+ function progress(goal,sales){const rows=(sales||[]).filter(s=>{const d=String(s.created_at||s.date||'').slice(0,10);return(!goal.startDate||d>=goal.startDate)&&(!goal.endDate||d<=goal.endDate)&&!['void','voided','anulado','cancelado'].includes(String(s.status||'').toLowerCase())&&(!goal.employeeId||s.employee_id===goal.employeeId)});const actual=rows.reduce((sum,s)=>sum+Number(goal.metric==='count'?1:(s.total||s.amount||0)),0);const target=Number(goal.target||0);return{actual:round(actual),target,remaining:round(Math.max(0,target-actual)),percent:target?round(actual/target*100):0,completed:actual>=target,salesCount:rows.length}}
+ w.ENB_SALES_GOALS={PERIODS,validate,list,save,remove,progress,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/21-25/customer-segmentation.js
+
+/* customer-segmentation.js | Módulo 25 — Segmentación de clientes
+ * Clasifica registros aportados por el llamador; no modifica fichas ni saldos.
+ * Los resultados son criterios comerciales configurables, no perfiles sensibles.
+ */
+(function(w){
+ 'use strict';
+ const round=n=>Math.round((Number(n)||0)*100)/100;
+ function segment(clients,sales,options={}){
+   const now=new Date(options.asOf||new Date().toISOString());
+   const days=Math.max(1,Number(options.inactiveDays||90));
+   const byClient=new Map();
+   (sales||[]).forEach(s=>{
+     if(['void','voided','anulado','cancelado'].includes(String(s.status||'').toLowerCase()))return;
+     const id=s.client_id||s.clientId;if(!id)return;
+     const a=byClient.get(id)||{count:0,total:0,last:null};
+     a.count++;a.total+=Number(s.total||s.amount||0);
+     const d=s.created_at||s.date;if(d&&(!a.last||d>a.last))a.last=d;
+     byClient.set(id,a);
+   });
+   return(clients||[]).map(c=>{
+     const id=c.id,stats=byClient.get(id)||{count:0,total:0,last:null};
+     const last=stats.last?new Date(stats.last):null;
+     const inactive=last?Math.floor((now-last)/86400000):null;
+     let segmentName='nuevo';
+     if(stats.count===0)segmentName='sin_compras';
+     else if(inactive!==null&&inactive>=days)segmentName='inactivo';
+     else if(stats.count>=Number(options.vipMinPurchases||10)||stats.total>=Number(options.vipMinSpend||100000))segmentName='frecuente';
+     else if(stats.count>=3)segmentName='recurrente';
+     else segmentName='ocasional';
+     return{clientId:id,name:c.name||c.full_name||'',segment:segmentName,purchases:stats.count,totalSpent:round(stats.total),lastPurchase:stats.last,daysSinceLastPurchase:inactive};
+   });
+ }
+ function summary(rows){const out={};(rows||[]).forEach(x=>out[x.segment]=(out[x.segment]||0)+1);return out}
+ w.ENB_CUSTOMER_SEGMENTATION={segment,summary,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/26-30/ai-assistant.js
+
+/* ai-assistant.js | Módulo 26 — Asistente inteligente
+ * Orquesta preguntas sobre datos del negocio mediante un adaptador de servidor.
+ * No incluye API key ni envía datos a un proveedor de IA desde el navegador.
+ * Adaptador: window.ENB_AI_ADAPTER.ask({question, context, businessId}).
+ */
+(function(w){
+ 'use strict';
+ const MAX_QUESTION=2000, MAX_CONTEXT=30000;
+ function validate(question,context){
+   const errors=[];
+   if(typeof question!=='string'||!question.trim())errors.push('Escribí una pregunta.');
+   if((question||'').length>MAX_QUESTION)errors.push('La pregunta es demasiado larga.');
+   if(context&&JSON.stringify(context).length>MAX_CONTEXT)errors.push('El contexto supera el límite permitido.');
+   return errors;
+ }
+ async function ask(question,context={}){
+   const errors=validate(question,context);if(errors.length)return{ok:false,errors};
+   const adapter=w.ENB_AI_ADAPTER;
+   if(!adapter||typeof adapter.ask!=='function')return{ok:false,errors:['El asistente todavía no está conectado a un servicio seguro de IA.']};
+   // El servidor debe autenticar al usuario, resolver business_id desde su sesión,
+   // limitar datos compartidos y devolver fuentes/periodo e indicadores de incertidumbre.
+   const result=await adapter.ask({question:question.trim(),context});
+   if(!result||typeof result.answer!=='string')return{ok:false,errors:['La respuesta del asistente no tiene un formato válido.']};
+   return{ok:true,answer:result.answer,sources:Array.isArray(result.sources)?result.sources:[],period:result.period||null,limitations:result.limitations||null,generatedAt:result.generatedAt||new Date().toISOString()};
+ }
+ w.ENB_AI_ASSISTANT={ask,validate,version:'1.0.0',requiresServerAdapter:true};
+})(window);
+
+Archivo: modulos/26-30/sales-forecast.js
+
+/* sales-forecast.js | Módulo 27 — Proyección de ventas
+ * Pronóstico estadístico simple a partir de ventas históricas suministradas.
+ * No es una garantía ni reemplaza análisis estacional o modelos más avanzados.
+ */
+(function(w){
+ 'use strict';
+ const round=n=>Math.round((Number(n)||0)*100)/100;
+ function forecast(sales,options={}){
+   const days=Math.max(7,Math.min(365,Number(options.days||30)));
+   const historyDays=Math.max(7,Math.min(730,Number(options.historyDays||90)));
+   const end=new Date(options.asOf||new Date().toISOString());end.setHours(23,59,59,999);
+   const start=new Date(end);start.setDate(start.getDate()-historyDays+1);start.setHours(0,0,0,0);
+   const daily=new Map();
+   (sales||[]).forEach(s=>{
+     if(['void','voided','anulado','cancelado'].includes(String(s.status||'').toLowerCase()))return;
+     const raw=s.created_at||s.date;if(!raw)return;
+     const d=new Date(raw);if(Number.isNaN(+d)||d<start||d>end)return;
+     const key=d.toISOString().slice(0,10);daily.set(key,(daily.get(key)||0)+Number(s.total||s.amount||0));
+   });
+   const values=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))values.push(daily.get(d.toISOString().slice(0,10))||0);
+   const total=values.reduce((a,b)=>a+b,0),average=total/Math.max(1,values.length);
+   const nonzero=values.filter(v=>v>0).length;
+   // Media móvil ponderada de las últimas cuatro semanas para reflejar tendencia reciente.
+   const recent=values.slice(-28),recentAvg=recent.reduce((a,b)=>a+b,0)/Math.max(1,recent.length);
+   const baseline=values.length>=28?(average*0.4+recentAvg*0.6):average;
+   const projectedDaily=Math.max(0,baseline);
+   const projected=projectedDaily*days;
+   const variance=values.length>1?values.reduce((s,v)=>s+Math.pow(v-average,2),0)/values.length:0;
+   const std=Math.sqrt(variance);
+   return{currency:options.currency||'ARS',historyDays:values.length,historyTotal:round(total),dailyAverage:round(average),recentDailyAverage:round(recentAvg),projectedDailyAverage:round(projectedDaily),projectedTotal:round(projected),lowerEstimate:round(Math.max(0,projected-1.28*std*Math.sqrt(days))),upperEstimate:round(projected+1.28*std*Math.sqrt(days)),daysAhead:days,daysWithSales:nonzero,confidence:values.length>=60&&nonzero>=20?'moderada':values.length>=14&&nonzero>=7?'baja':'muy baja',disclaimer:'Estimación orientativa basada en promedios históricos. No incorpora por sí sola estacionalidad, inflación, cambios de precios, promociones ni cierres futuros.'};
+ }
+ w.ENB_SALES_FORECAST={forecast,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/26-30/inventory-forecast.js
+
+/* inventory-forecast.js | Módulo 28 — Pronóstico de inventario
+ * Estima consumo diario, días de cobertura y reposición sugerida.
+ * Requiere movimientos/ventas históricos por producto; no modifica stock.
+ */
+(function(w){
+ 'use strict';
+ const round=n=>Math.round((Number(n)||0)*100)/100;
+ function forecast(products,sales,options={}){
+   const days=Math.max(7,Math.min(180,Number(options.historyDays||30)));
+   const asOf=new Date(options.asOf||new Date().toISOString());asOf.setHours(23,59,59,999);
+   const start=new Date(asOf);start.setDate(start.getDate()-days+1);start.setHours(0,0,0,0);
+   const sold=new Map();
+   (sales||[]).forEach(line=>{
+     if(['void','voided','anulado','cancelado'].includes(String(line.status||'').toLowerCase()))return;
+     const raw=line.created_at||line.date;if(!raw)return;
+     const d=new Date(raw);if(Number.isNaN(+d)||d<start||d>asOf)return;
+     const id=line.product_id||line.productId;if(!id)return;
+     sold.set(id,(sold.get(id)||0)+Math.max(0,Number(line.quantity||line.qty||0)));
+   });
+   return(products||[]).map(p=>{
+     const id=p.id,stock=Math.max(0,Number(p.stock??p.quantity??0));
+     const quantity=sold.get(id)||0,rate=quantity/days;
+     const lead=Math.max(0,Number(p.lead_time_days??options.leadTimeDays??0));
+     const safety=Math.max(0,Number(p.safety_stock??options.safetyStock??0));
+     const reorder=Math.ceil(rate*lead+safety);
+     const coverage=rate>0?round(stock/rate):null;
+     const suggested=Math.max(0,Math.ceil(rate*(lead+Number(options.reviewPeriodDays||7))+safety-stock));
+     return{productId:id,name:p.name||p.title||'',stock,soldInPeriod:round(quantity),dailyDemand:round(rate),coverageDays:coverage,leadTimeDays:lead,reorderPoint:reorder,suggestedReorder:suggested,needsReorder:stock<=reorder,confidence:quantity>=10?'moderada':'baja'};
+   });
+ }
+ w.ENB_INVENTORY_FORECAST={forecast,version:'1.0.0'};
+})(window);
+
+Archivo: modulos/26-30/audit-log.js
+
+/* audit-log.js | Módulo 29 — Registro de auditoría
+ * Cliente de lectura/escritura para un servicio de auditoría del servidor.
+ * El navegador no puede garantizar registros inmutables: el servidor debe validar
+ * identidad, business_id, permisos y crear eventos append-only.
+ * Adaptador: window.ENB_AUDIT_ADAPTER = { append(event), list(filters) }.
+ */
+(function(w){
+ 'use strict';
+ const ALLOWED=['create','update','delete','void','login','logout','export','payment','settings'];
+ function clean(value,max=160){return String(value??'').trim().slice(0,max)}
+ async function record(input){
+   if(!input||!ALLOWED.includes(input.action))return{ok:false,error:'Acción de auditoría no admitida.'};
+   const a=w.ENB_AUDIT_ADAPTER;if(!a||typeof a.append!=='function')return{ok:false,error:'El registro de auditoría requiere un servicio seguro en el servidor.'};
+   // No aceptar business_id ni actor_id del cliente como fuente de autoridad.
+   const event={action:input.action,entity:clean(input.entity),entityId:clean(input.entityId),summary:clean(input.summary,500),metadata:input.metadata&&typeof input.metadata==='object'?input.metadata:{}};
+   return a.append(event);
+ }
+ async function list(filters={}){
+   const a=w.ENB_AUDIT_ADAPTER;if(!a||typeof a.list!=='function')throw new Error('El historial requiere un adaptador de servidor.');
+   const limit=Math.max(1,Math.min(200,Number(filters.limit||50)));
+   return a.list({from:filters.from||null,to:filters.to||null,action:ALLOWED.includes(filters.action)?filters.action:null,entity:clean(filters.entity),limit});
+ }
+ w.ENB_AUDIT_LOG={record,list,ALLOWED,version:'1.0.0',serverEnforced:true};
+})(window);
+
+Archivo: modulos/26-30/business-settings.js
+
+/* business-settings.js | Módulo 30 — Configuración del negocio
+ * Preferencias comerciales con adaptador opcional. Sin adaptador usa modo demo local.
+ * No guarda secretos, claves API ni credenciales de pago.
+ */
+(function(w){
+ 'use strict';
+ const KEY='enb_business_settings_v1';
+ const DEFAULTS={businessName:'',legalName:'',taxId:'',currency:'ARS',timezone:'America/Argentina/Buenos_Aires',dateFormat:'DD/MM/YYYY',pricesIncludeTax:false,lowStockThreshold:5,weekStartsOn:1,notifications:{lowStock:true,orders:true,payments:true}};
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ function validate(x){
+   const e=[];if(!x||typeof x!=='object')return['Configuración inválida.'];
+   if(!['ARS','USD','BRL','UYU','CLP','EUR'].includes(x.currency))e.push('Moneda no admitida.');
+   if(!Number.isInteger(Number(x.lowStockThreshold))||Number(x.lowStockThreshold)<0||Number(x.lowStockThreshold)>100000)e.push('El umbral de stock debe ser un entero entre 0 y 100000.');
+   if(![0,1].includes(Number(x.weekStartsOn)))e.push('El inicio de semana debe ser domingo (0) o lunes (1).');
+   if(x.businessName&&String(x.businessName).length>120)e.push('El nombre comercial supera 120 caracteres.');
+   if(x.legalName&&String(x.legalName).length>160)e.push('La razón social supera 160 caracteres.');
+   return e;
+ }
+ async function get(){
+   const a=w.ENB_BUSINESS_SETTINGS_ADAPTER;
+   if(a?.get)return{...(clone(DEFAULTS)),...(await a.get())};
+   try{return{...clone(DEFAULTS),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){return clone(DEFAULTS)}
+ }
+ async function save(input){
+   const current=await get(),next={...current,...input,notifications:{...current.notifications,...(input.notifications||{})}};
+   const errors=validate(next);if(errors.length)return{ok:false,errors};
+   const a=w.ENB_BUSINESS_SETTINGS_ADAPTER;
+   if(a?.save)return a.save(next);
+   localStorage.setItem(KEY,JSON.stringify(next));return{ok:true,data:next,storage:'local-demo'};
+ }
+ async function reset(){
+   const a=w.ENB_BUSINESS_SETTINGS_ADAPTER;
+   if(a?.save)return a.save(clone(DEFAULTS));
+   localStorage.setItem(KEY,JSON.stringify(DEFAULTS));return{ok:true,data:clone(DEFAULTS),storage:'local-demo'};
+ }
+ w.ENB_BUSINESS_SETTINGS={DEFAULTS:clone(DEFAULTS),validate,get,save,reset,version:'1.0.0'};
+})(window);
+
+Archivo: documentacion/originales/el_negocio_5_modulos_v2_README-V2.txt
+
+EL NEGOCIO EN EL BOLSILLO — CINCO MÓDULOS V2
+================================================
+
+CONTENIDO
+- price-manager.js
+- promotions.js
+- loyalty.js
+- branches.js
+- backup.js
+
+RELACIÓN CON V1
+Esta V2 complementa y profundiza la primera entrega. Conservá el ZIP V1 como respaldo.
+Para instalar, se reemplaza cada archivo V1 por su homónimo V2 en la carpeta de trabajo.
+No cargues V1 y V2 simultáneamente: ambos registran los mismos módulos globales.
+
+REQUISITOS Y PRECAUCIONES
+1. Estos módulos requieren window.ENB2 y sus métodos q(), ins() y upd().
+2. Los nombres lógicos de ENB2 esperados son:
+   products, promotions, clients, loyaltyAccounts, loyaltyTransactions,
+   branches, sales, saleItems, purchases, purchaseItems, suppliers,
+   expenses, orders, orderItems, employees.
+3. El mapeo de ENB2 debe apuntar a los nombres reales de tablas y columnas.
+   No se crean tablas ni políticas desde estos archivos.
+4. Los cinco archivos no modifican index.html ni las migraciones SQL.
+5. La integración visual depende de que index.html tenga contenedores:
+   #view-price-manager (o #view-prices), #view-promotions, #view-loyalty,
+   #view-branches y #view-backup.
+6. No se debe ejecutar ninguna migración nueva sin comparar primero el esquema
+   real de Supabase y las migraciones 001–004.
+
+QUÉ APORTA V2
+- Precios: simulación de aumento general, búsqueda, cálculo de margen y guardado.
+- Promociones: porcentaje, importe fijo, 2x1, por cantidad, fechas y activación.
+- Fidelización: consulta de puntos, niveles informativos y ajustes manuales.
+- Sucursales: alta, dirección, teléfono, responsable y activación/desactivación.
+- Respaldos: exportación JSON/CSV y advertencias de integridad.
+
+LO QUE TODAVÍA NO ESTÁ IMPLEMENTADO
+- Historial persistente de precios, reglas de margen por categoría/sucursal e inflación automática.
+- Aplicación automática de promociones dentro de la RPC de ventas.
+- Asignación automática/reversión de puntos al vender/anular, canjes y caducidad real.
+- Stock por sucursal, transferencias, caja separada y permisos de responsables.
+- Backup programado en servidor, copia completa PostgreSQL y restauración transaccional.
+Estas funciones requieren migraciones SQL/RPC/RLS y una integración con los módulos
+de ventas, stock y caja existentes. No se deben simular en el navegador.
+
+IMPORTANTE
+Esta entrega es una ampliación funcional de interfaz y operaciones básicas, no una
+versión lista para producción. Antes de conectar datos reales hay que verificar los
+mapeos de ENB2 y los permisos RLS. Los módulos muestran errores cuando una tabla
+o permiso no está disponible; no crean automáticamente estructuras desconocidas.
+
+Archivo: documentacion/originales/ENB_modulos_06_a_10_README-INTEGRACION.txt
+
+EL NEGOCIO EN EL BOLSILLO — PAQUETE DE MÓDULOS 06 A 10
+=========================================================
+
+Archivos:
+06 invoicing.js  — borradores y datos de comprobantes/facturación
+07 taxes.js      — calendario y control de obligaciones impositivas
+08 deliveries.js — entregas y repartos
+09 cash-flow.js  — proyección de flujo de fondos
+10 budgets.js    — presupuestos y comparación con gastos
+
+IMPORTANTE — ESTADO DE ESTA ENTREGA
+-----------------------------------
+Estos módulos son una primera implementación funcional de lógica de negocio.
+No se presentan como integración final con Supabase ni con ARCA.
+
+- invoicing.js, taxes.js, deliveries.js y budgets.js guardan datos de demostración
+  en localStorage cuando no se configura un adaptador.
+- cash-flow.js recibe movimientos como parámetro y calcula proyecciones; no lee
+  ni escribe tablas financieras.
+- Cada uno expone una API global:
+  ENB_INVOICING, ENB_TAXES, ENB_DELIVERIES, ENB_CASH_FLOW, ENB_BUDGETS.
+- Para conectar persistencia real, cada módulo CRUD admite un adaptador explícito
+  en window.*_ADAPTER. No se inventaron nombres de tablas ni se realizan escrituras
+  directas a tablas financieras existentes.
+- Facturación electrónica oficial requiere integración y credenciales de ARCA,
+  validación fiscal y pruebas específicas. Este módulo NO emite CAE ni factura.
+- Los cálculos impositivos son organizativos y no sustituyen liquidaciones fiscales.
+
+CARGA
+-----
+Incluir los cinco scripts en index.html después de las dependencias generales:
+
+<script src="invoicing.js"></script>
+<script src="taxes.js"></script>
+<script src="deliveries.js"></script>
+<script src="cash-flow.js"></script>
+<script src="budgets.js"></script>
+
+No se modificó index.html ni se ejecutó SQL. La integración se realizará en una
+etapa posterior, como acordamos, después de completar los módulos previstos.
+
+Archivo: documentacion/originales/ENB_modulos_11_a_16_README-INTEGRACION.txt
+
+EL NEGOCIO EN EL BOLSILLO — MÓDULOS 11 A 16
+=============================================
+
+11. returns.js        — Devoluciones y cambios
+12. appointments.js   — Turnos y reservas
+13. tasks.js          — Tareas y actividades internas
+14. notifications.js  — Centro de notificaciones
+15. documents.js      — Documentos y metadatos de archivos
+16. (README)          — Guía de integración
+
+CARGA EN index.html (después de las dependencias generales):
+<script src="returns.js"></script>
+<script src="appointments.js"></script>
+<script src="tasks.js"></script>
+<script src="notifications.js"></script>
+<script src="documents.js"></script>
+
+ESTADO Y LIMITACIONES
+---------------------
+Estos módulos son una primera implementación funcional de lógica de negocio.
+No se modificó index.html ni se ejecutó SQL.
+
+Persistencia:
+- Sin adaptador configurado, los módulos con CRUD usan localStorage de demostración.
+- Cada módulo admite un adaptador opcional window.ENB_*_ADAPTER con los métodos
+  indicados en los comentarios de cabecera. La conexión real se hará al auditar
+  el esquema y las RPC existentes.
+
+Precauciones:
+- Devoluciones: no reintegra stock ni dinero automáticamente. La aprobación y
+  liquidación deben resolverse con una RPC transaccional para evitar inconsistencias.
+- Turnos: la comprobación de disponibilidad es una validación de interfaz; no
+  evita por sí sola reservas simultáneas en varios dispositivos.
+- Notificaciones: crea una bandeja interna; no envía notificaciones push, correo
+  ni mensajes de WhatsApp.
+- Documentos: conserva metadatos/referencias, no carga archivos a Supabase Storage.
+- No se inventaron tablas ni se hicieron escrituras directas en la base existente.
+
+APIs globales:
+ENB_RETURNS, ENB_APPOINTMENTS, ENB_TASKS, ENB_NOTIFICATIONS, ENB_DOCUMENTS.
+
+Archivo: documentacion/originales/ENB_modulos_16_a_21_README-INTEGRACION.txt
+
+EL NEGOCIO EN EL BOLSILLO — PAQUETE DE MÓDULOS 16 A 21
+========================================================
+
+16. price-lists.js          — Listas de precios por cliente/canal
+17. commissions.js          — Reglas y cálculo de comisiones
+18. shifts.js               — Turnos y horarios del personal
+19. recurring-expenses.js   — Gastos recurrentes y ocurrencias previstas
+20. product-bundles.js      — Combos y kits de productos
+21. (este README)           — Instrucciones y límites
+
+CARGA EN index.html:
+<script src="price-lists.js"></script>
+<script src="commissions.js"></script>
+<script src="shifts.js"></script>
+<script src="recurring-expenses.js"></script>
+<script src="product-bundles.js"></script>
+
+ESTADO DE ESTA ENTREGA
+----------------------
+Son módulos de lógica inicial, no una integración final con Supabase.
+Los módulos CRUD usan localStorage de demostración si no se configura su adaptador.
+Cada cabecera indica el nombre del adaptador opcional y sus métodos.
+No se modificó index.html, no se ejecutó SQL y no se inventaron tablas.
+
+LIMITACIONES IMPORTANTES
+------------------------
+- Listas de precios: no se aplican automáticamente a ventas ni cambian el precio base.
+- Comisiones: calcula importes de referencia; no liquida ni paga comisiones.
+- Turnos: las marcaciones no constituyen control horario legal ni autenticación.
+- Gastos recurrentes: genera ocurrencias previstas; no crea gastos reales por sí solo.
+- Combos: no descuenta stock; su venta deberá integrarse con una RPC atómica.
+- Todos los datos locales son de demostración y no se sincronizan entre dispositivos.
+
+APIs globales:
+ENB_PRICE_LISTS, ENB_COMMISSIONS, ENB_SHIFTS,
+ENB_RECURRING_EXPENSES, ENB_PRODUCT_BUNDLES.
+
+Archivo: documentacion/originales/ENB_gestion_comercial_clientes_21_a_25_README-INTEGRACION.txt
+
+EL NEGOCIO EN EL BOLSILLO — GESTIÓN COMERCIAL Y CLIENTES
+=========================================================
+
+Módulos incluidos:
+21. whatsapp.js              — Enlaces y plantillas de WhatsApp
+22. customer-portal.js       — Capa de consulta del portal de clientes
+23. suppliers-portal.js      — Capa de consulta del portal de proveedores
+24. sales-goals.js           — Objetivos comerciales y avance
+25. customer-segmentation.js — Segmentación comercial de clientes
+
+CARGA EN index.html:
+<script src="whatsapp.js"></script>
+<script src="customer-portal.js"></script>
+<script src="suppliers-portal.js"></script>
+<script src="sales-goals.js"></script>
+<script src="customer-segmentation.js"></script>
+
+QUÉ ESTÁ IMPLEMENTADO
+---------------------
+- WhatsApp: genera textos y enlaces wa.me para que una persona revise y envíe
+  el mensaje desde WhatsApp. No realiza envíos automáticos.
+- Portal de clientes: define una interfaz de lectura de perfil, pedidos y saldo.
+- Portal de proveedores: define lectura de órdenes de compra y envío de referencias
+  documentales a través de un adaptador.
+- Objetivos: alta/edición/baja de metas y cálculo del progreso con ventas recibidas.
+- Segmentación: clasifica clientes por compras, gasto y recencia.
+
+SEGURIDAD E INTEGRACIÓN
+-----------------------
+Los portales de clientes y proveedores NO habilitan acceso público por sí solos.
+Antes de publicarlos se requiere:
+1. Autenticación individual de cada cliente/proveedor.
+2. Relación verificada entre el usuario autenticado y su cliente/proveedor.
+3. Políticas RLS que limiten cada consulta al registro propio.
+4. Funciones de servidor/RPC para operaciones permitidas.
+5. Pruebas intentando acceder a registros de otras personas y negocios.
+
+Los módulos no inventan tablas, no escriben directamente en las tablas actuales y
+no modifican index.html ni migraciones SQL. Objetivos y segmentación reciben las
+ventas/clientes desde el módulo integrador. La persistencia real se conectará
+cuando revisemos el esquema definitivo y las políticas RLS.
+
+APIs globales:
+ENB_WHATSAPP, ENB_CUSTOMER_PORTAL, ENB_SUPPLIERS_PORTAL,
+ENB_SALES_GOALS, ENB_CUSTOMER_SEGMENTATION.
+
+Archivo: documentacion/originales/ENB_inteligencia_administracion_26_a_30_README-INTEGRACION.txt
+
+EL NEGOCIO EN EL BOLSILLO — INTELIGENCIA Y ADMINISTRACIÓN
+=========================================================
+
+Módulos incluidos:
+26. ai-assistant.js       — Asistente IA mediante adaptador seguro de servidor
+27. sales-forecast.js     — Proyección estadística de ventas
+28. inventory-forecast.js— Estimación de demanda y reposición
+29. audit-log.js          — Interfaz para historial de auditoría
+30. business-settings.js  — Configuración general del negocio
+
+ORDEN DE CARGA SUGERIDO EN index.html:
+<script src="ai-assistant.js"></script>
+<script src="sales-forecast.js"></script>
+<script src="inventory-forecast.js"></script>
+<script src="audit-log.js"></script>
+<script src="business-settings.js"></script>
+
+ALCANCE Y LIMITACIONES
+---------------------
+- Asistente IA: no incluye claves API ni conexión real. Necesita un backend que
+  autentique al usuario, obtenga el negocio desde la sesión, limite datos y
+  devuelva respuesta, fuentes, período y limitaciones.
+- Pronóstico de ventas: cálculo estadístico orientativo; no contempla por sí solo
+  inflación, estacionalidad, cambios de precio, campañas ni días de cierre.
+- Pronóstico de inventario: calcula consumo, cobertura y reposición sugerida;
+  no actualiza stock ni genera compras automáticamente.
+- Auditoría: necesita un servicio de servidor append-only. No se debe confiar en
+  actor_id/business_id enviados por el navegador ni permitir editar/borrar eventos.
+- Configuración: guarda localmente en modo demo si no se conecta un adaptador.
+  Para producción debe persistir por negocio en Supabase con RLS.
+
+SEGURIDAD
+---------
+No colocar service_role ni claves privadas en JavaScript del navegador.
+Los endpoints del asistente y auditoría deben verificar permisos y pertenencia
+al negocio en el servidor. Las proyecciones deben calcularse con datos del mismo
+business_id, incluyendo exclusión de ventas anuladas y validación de fechas.
+
+Estos archivos son módulos funcionales iniciales, no una integración terminada
+con el esquema actual. No crean tablas ni ejecutan migraciones SQL.

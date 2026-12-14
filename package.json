@@ -1,0 +1,43 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test:unit": "tsx --test src/domain/validation.test.ts src/domain/stage2Validation.test.ts src/domain/paymentAccounts.test.ts src/domain/stage3Analytics.test.ts src/domain/stage4Tools.test.ts src/domain/stage5Tools.test.ts src/domain/stage6Engines.test.ts src/domain/stage65Engines.test.ts src/domain/stage7Engines.test.ts src/domain/stage8Navigation.test.ts src/domain/stage9Staff.test.ts src/domain/stage9Labor.test.ts src/domain/offlineContingency.test.ts src/domain/financialIntelligence.test.ts src/domain/commercialPredictions.test.ts src/domain/businessHealth.test.ts firestore.rules.test.ts",
+    "test:rules": "firebase emulators:exec --only firestore --project focused-presence-98spf \"npx tsx --test firestore.emulator.test.ts\""
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "eslint": "^10.16.0",
+    "express": "^4.21.2",
+    "firebase": "^13.4.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

@@ -1,0 +1,1232 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Perfil de usuario",
+      "description": "Datos privados del usuario autenticado (PII aislada por UID).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserMembershipIndex": {
+      "title": "Índice de membresía del usuario",
+      "description": "Índice privado por usuario para listar sus comercios sin consultas cross-tenant.",
+      "type": "object",
+      "properties": {
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "branchName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin", "manager", "cashier", "employee"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["businessId", "businessName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Comercio",
+      "description": "Entidad raíz multiempresa de El Negocio en el Bolsillo.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "branchName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "legalName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "taxId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["ARS", "USD", "BRL", "UYU", "CLP", "EUR"]
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lowStockThreshold": {
+          "type": "number"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "currency", "timezone", "lowStockThreshold", "ownerId", "active", "createdAt", "updatedAt"]
+    },
+    "BusinessMember": {
+      "title": "Miembro de comercio",
+      "description": "Fuente de verdad RBAC del negocio.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin", "manager", "cashier", "employee"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "businessId", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Categoría",
+      "description": "Categoría de productos del comercio.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Producto",
+      "description": "Artículo comercial con precio de venta, costo, vencimiento opcional y stock atómico.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "barcode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "categoryName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["u", "kg", "g", "l", "ml", "m", "pack"]
+        },
+        "costPrice": {
+          "type": "number"
+        },
+        "salePrice": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "expirationDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "lastMovementId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "unit", "costPrice", "salePrice", "stock", "minStock", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "InventoryMovement": {
+      "title": "Movimiento de inventario",
+      "description": "Registro inmutable (append-only) de entradas, salidas y ajustes de stock.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["entry", "exit", "adjustment", "sale", "purchase"]
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "previousStock": {
+          "type": "number"
+        },
+        "resultingStock": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "productName", "type", "quantity", "previousStock", "resultingStock", "createdBy", "createdAt"]
+    },
+    "Client": {
+      "title": "Cliente",
+      "description": "Ficha comercial del cliente con preferencias, fidelización y cuenta corriente.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "taxId": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 200 },
+        "commercialInfo": { "type": "string", "maxLength": 400 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "preferences": { "type": "string", "maxLength": 500 },
+        "loyaltyPoints": { "type": "number" },
+        "discountPct": { "type": "number" },
+        "balance": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "balance", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ClientPayment": {
+      "title": "Cobro de cuenta corriente",
+      "description": "Registro inmutable de cobros parciales o totales a clientes.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mercadopago", "transfer", "debit_card", "credit_card", "card", "digital_wallet", "other"] },
+        "previousBalance": { "type": "number" },
+        "resultingBalance": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 240 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "amount", "paymentMethod", "previousBalance", "resultingBalance", "createdBy", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Proveedor",
+      "description": "Ficha comercial del proveedor y plazos de entrega.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "taxId": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 200 },
+        "commercialInfo": { "type": "string", "maxLength": 400 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "deliveryDays": { "type": "string", "maxLength": 80 },
+        "leadTimeDays": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Venta",
+      "description": "Cabecera de venta comercial con vínculo opcional a pedido y puntos.",
+      "type": "object",
+      "properties": {
+        "saleNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "attributedEmployeeId": { "type": "string", "maxLength": 128 },
+        "attributedEmployeeName": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mercadopago", "transfer", "debit_card", "credit_card", "card", "digital_wallet", "account", "other", "split"] },
+        "paymentSplits": { "type": "array" },
+        "cashSessionId": { "type": "string", "maxLength": 128 },
+        "creditPendingAmount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "loyaltyPointsEarned": { "type": "number" },
+        "loyaltyPointsRedeemed": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "pending", "voided"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["saleNumber", "paymentMethod", "subtotal", "discount", "total", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SaleItem": {
+      "title": "Detalle de venta",
+      "description": "Ítem vendido dentro de una venta.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["productId", "productName", "quantity", "unitPrice", "unitCost", "lineTotal"]
+    },
+    "CashSession": {
+      "title": "Sesión de caja",
+      "description": "Apertura y cierre por turno o diario de caja.",
+      "type": "object",
+      "properties": {
+        "openedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "openedByName": { "type": "string", "maxLength": 120 },
+        "openedAt": { "type": "string", "format": "date-time" },
+        "openingAmount": { "type": "number" },
+        "shiftType": { "type": "string", "enum": ["morning", "afternoon", "custom"] },
+        "shiftLabel": { "type": "string", "maxLength": 80 },
+        "previousSessionId": { "type": "string", "maxLength": 128 },
+        "previousClosingAmount": { "type": "number" },
+        "closedBy": { "type": "string", "maxLength": 128 },
+        "closedByName": { "type": "string", "maxLength": 120 },
+        "closedAt": { "type": "string", "format": "date-time" },
+        "closingAmount": { "type": "number" },
+        "physicalCountProvided": { "type": "boolean" },
+        "expectedAmount": { "type": "number" },
+        "closingNotes": { "type": "string", "maxLength": 400 },
+        "autoSummarySnapshot": { "type": "object" },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["openedBy", "openedAt", "openingAmount", "status", "createdAt", "updatedAt"]
+    },
+    "CashMovement": {
+      "title": "Movimiento de caja",
+      "description": "Ingreso, egreso o transferencia interna inmutable asociada a un turno de caja.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "referenceType": { "type": "string", "enum": ["manual", "sale", "purchase", "expense", "return", "staff_payment", "withdrawal", "transfer", "debt_collection"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "accountType": { "type": "string", "enum": ["cash_drawer", "mercadopago", "bank_transfer", "debit_settlement", "credit_pending", "other_wallet", "custom"] },
+        "targetAccountType": { "type": "string", "enum": ["cash_drawer", "mercadopago", "bank_transfer", "debit_settlement", "credit_pending", "other_wallet", "custom"] },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mercadopago", "transfer", "debit_card", "credit_card", "card", "digital_wallet", "account", "other", "split"] },
+        "movementKind": { "type": "string", "enum": ["sale_income", "additional_income", "expense", "withdrawal", "internal_transfer", "return"] },
+        "settlementStatus": { "type": "string", "enum": ["available", "pending_settlement"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "type", "amount", "description", "referenceType", "createdBy", "createdAt"]
+    },
+    "Purchase": {
+      "title": "Compra",
+      "description": "Registro de compra a proveedores con vencimiento y seguimiento de pago.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["registered", "received", "voided"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending"] },
+        "paidAmount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["total", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PurchaseItem": {
+      "title": "Detalle de compra",
+      "description": "Ítems incluidos en una orden de compra para recepción atómica de stock y costo.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["productId", "productName", "quantity", "unitCost", "lineTotal"]
+    },
+    "Expense": {
+      "title": "Gasto operativo",
+      "description": "Egreso operativo del comercio con vencimiento opcional y medio de pago.",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mercadopago", "transfer", "debit_card", "credit_card", "card", "digital_wallet", "account", "other"] },
+        "status": { "type": "string", "enum": ["paid", "pending", "voided"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["description", "category", "amount", "expenseDate", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Pedido y entrega",
+      "description": "Encargo de cliente y seguimiento de entrega convertible a venta sin duplicación.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "deliveryAddress": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["pending", "preparing", "ready", "dispatched", "delivered", "cancelled"] },
+        "total": { "type": "number" },
+        "deliveryDate": { "type": "string", "maxLength": 10 },
+        "linkedSaleId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "status", "total", "createdBy", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "Configuración del negocio",
+      "description": "Preferencias comerciales por negocio.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "legalName": { "type": "string", "maxLength": 160 },
+        "taxId": { "type": "string", "maxLength": 32 },
+        "currency": { "type": "string", "enum": ["ARS", "USD", "BRL", "UYU", "CLP", "EUR"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "lowStockThreshold": { "type": "number" },
+        "whatsappPhone": { "type": "string", "maxLength": 32 },
+        "pricesIncludeTax": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "currency", "timezone", "lowStockThreshold", "pricesIncludeTax", "updatedBy", "updatedAt"]
+    },
+    "PriceHistoryEntry": {
+      "title": "Historial de precios y costos",
+      "description": "Registro inmutable de variaciones de costo y precio de venta.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "previousCost": { "type": "number" },
+        "newCost": { "type": "number" },
+        "previousPrice": { "type": "number" },
+        "newPrice": { "type": "number" },
+        "source": { "type": "string", "enum": ["manual", "bulk", "purchase", "suggestion"] },
+        "reason": { "type": "string", "maxLength": 240 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "previousCost", "newCost", "previousPrice", "newPrice", "source", "createdBy", "createdAt"]
+    },
+    "BusinessAlertRecord": {
+      "title": "Alerta comercial persistida",
+      "description": "Estado leído/descartado e historial de notificaciones inteligentes.",
+      "type": "object",
+      "properties": {
+        "dedupKey": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["stock", "restock", "expiration", "receivable", "payable", "order", "cash_diff", "margin", "sales_shift", "subscription", "staff"] },
+        "severity": { "type": "string", "enum": ["critical", "warning", "info"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["unread", "read", "dismissed"] },
+        "entityType": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dedupKey", "category", "severity", "title", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "Auditoría de operaciones",
+      "description": "Registro inmutable de acciones críticas realizadas por miembros del comercio.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["price_change", "bulk_price_change", "stock_adjustment", "sale_void", "cash_open", "cash_close_diff", "cash_manual", "member_change", "backup_restore", "subscription_change", "purchase_void", "expense_void", "order_converted", "schedule_change", "shopping_list_convert", "communication_logged", "staff_change", "staff_schedule_change", "attendance_correction", "staff_request_resolution", "staff_payment_created", "labor_estimation_saved", "fiscal_profile_updated", "tax_obligation_updated", "market_competitor_saved", "market_price_logged"] },
+        "entityType": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["owner", "admin", "manager", "cashier", "employee"] },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "entityId", "summary", "actorId", "actorRole", "createdAt"]
+    },
+    "BusinessSubscription": {
+      "title": "Suscripción comercial",
+      "description": "Estado del plan del comercio (5 niveles) y solicitudes/diagnóstico de cobro sin activación fraudulenta.",
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string", "enum": ["free", "premium", "professional", "business", "corporate", "spark_free", "comercio_pro", "multi_sucursal"] },
+        "status": { "type": "string", "enum": ["free", "trial", "active", "pending_payment", "pending_manual", "payment_rejected", "expired", "cancelled"] },
+        "billingCycle": { "type": "string", "enum": ["free", "monthly", "annual"] },
+        "startedAt": { "type": "string", "maxLength": 10 },
+        "expiresAt": { "type": "string", "maxLength": 10 },
+        "trialEndsAt": { "type": "string", "maxLength": 10 },
+        "requestedPlanId": { "type": "string", "enum": ["free", "premium", "professional", "business", "corporate", "spark_free", "comercio_pro", "multi_sucursal"] },
+        "requestNotes": { "type": "string", "maxLength": 300 },
+        "paymentProvider": { "type": "string", "enum": ["none", "mercadopago", "naranjax", "manual"] },
+        "gatewayDiagnostic": { "type": "string", "maxLength": 300 },
+        "lastPaymentAttemptAt": { "type": "string", "maxLength": 10 },
+        "corporateStaffLimit": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planId", "status", "billingCycle", "startedAt", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AnalyticsPreference": {
+      "title": "Preferencias de Inteligencia Comercial",
+      "description": "Preferencias persistentes por usuario y comercio para gráficos, escala y período.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chartMode": { "type": "string", "enum": ["line", "bar"] },
+        "period": { "type": "string", "enum": ["daily", "weekly", "monthly", "bimonthly", "quarterly", "semiannual"] },
+        "metric": { "type": "string", "enum": ["buyers", "operations", "revenue", "profit"] },
+        "scaleMode": { "type": "string", "enum": ["auto", "50", "100", "500", "1000"] },
+        "comparePrevious": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chartMode", "period", "metric", "scaleMode", "comparePrevious", "updatedBy", "updatedAt"]
+    },
+    "SupplierSchedule": {
+      "title": "Planificación semanal de proveedor",
+      "description": "Pedido programado en el calendario semanal sin afectar stock ni caja hasta confirmar compra real.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "items": { "type": "array" },
+        "orderDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "expectedDeliveryDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "receivedDate": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["pending_prep", "ready_to_order", "ordered", "in_transit", "received", "cancelled"] },
+        "reminderText": { "type": "string", "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "linkedPurchaseId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierName", "items", "orderDate", "expectedDeliveryDate", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ShoppingListItem": {
+      "title": "Elemento de Lista Inteligente de Compras",
+      "description": "Necesidad futura de insumos para producción o productos para reventa separada de compras reales.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "acquisitionType": { "type": "string", "enum": ["production", "resale"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["u", "kg", "g", "l", "ml", "m", "pack"] },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "estimatedCost": { "type": "number" },
+        "plannedDate": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "scheduled", "purchased"] },
+        "linkedScheduleId": { "type": "string", "maxLength": 128 },
+        "linkedPurchaseId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "acquisitionType", "quantity", "unit", "estimatedCost", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SupplyConsumptionProfile": {
+      "title": "Perfil de consumo de insumo o reposición",
+      "description": "Registro opcional de consumo diario estimado y proveedor habitual para cálculo inteligente de reposición.",
+      "type": "object",
+      "properties": {
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "acquisitionType": { "type": "string", "enum": ["production", "resale"] },
+        "unit": { "type": "string", "enum": ["u", "kg", "g", "l", "ml", "m", "pack"] },
+        "dailyConsumption": { "type": "number" },
+        "preferredSupplierId": { "type": "string", "maxLength": 128 },
+        "preferredSupplierName": { "type": "string", "maxLength": 120 },
+        "leadTimeDays": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemName", "acquisitionType", "unit", "dailyConsumption", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "CommunicationRecord": {
+      "title": "Registro de comunicación comercial",
+      "description": "Borradores, mensajes preparados para WhatsApp/Email y confirmaciones explícitas de envío con clientes y proveedores.",
+      "type": "object",
+      "properties": {
+        "recipientType": { "type": "string", "enum": ["client", "supplier", "staff", "general"] },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recipientPhone": { "type": "string", "maxLength": 40 },
+        "recipientEmail": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["debt", "order", "promotion", "reminder", "supplier_quote", "supplier_order", "staff_notice", "general"] },
+        "templateKey": { "type": "string", "maxLength": 64 },
+        "channel": { "type": "string", "enum": ["whatsapp", "email", "internal"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["draft", "prepared", "sent", "pending", "error"] },
+        "dedupSignature": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "confirmedSentBy": { "type": "string", "maxLength": 128 },
+        "confirmedSentAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientType", "recipientName", "category", "channel", "subject", "message", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Empleado registrado",
+      "description": "Legajo de personal del comercio independiente de que tenga cuenta de acceso en ENB.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 400, "pattern": "^$|^https://.*" },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "jobRole": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hireDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "workdayType": { "type": "string", "enum": ["full_time", "part_time", "shift", "hourly", "freelance"] },
+        "regularSchedule": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["active", "on_leave", "suspended", "inactive"] },
+        "internalNotes": { "type": "string", "maxLength": 600 },
+        "linkedUserId": { "type": "string", "maxLength": 128 },
+        "linkedUserEmail": { "type": "string", "maxLength": 200 },
+        "agreedBaseRemuneration": { "type": "number" },
+        "agreedPayFrequency": { "type": "string", "enum": ["monthly", "biweekly", "weekly", "daily", "hourly", "per_shift"] },
+        "cctId": { "type": "string", "maxLength": 64 },
+        "cctCategoryId": { "type": "string", "maxLength": 64 },
+        "weeklyHours": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "jobRole", "hireDate", "workdayType", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "WorkSchedule": {
+      "title": "Turno y horario laboral",
+      "description": "Asignación de horario en grilla semanal con historial de cambios.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "linkedUserId": { "type": "string", "maxLength": 128 },
+        "dateIso": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "startTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$", "maxLength": 5 },
+        "endTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$", "maxLength": 5 },
+        "breakMinutes": { "type": "number" },
+        "shiftRole": { "type": "string", "maxLength": 80 },
+        "replacementEmployeeId": { "type": "string", "maxLength": 128 },
+        "replacementEmployeeName": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "changeHistory": { "type": "array" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "employeeName", "dateIso", "startTime", "endTime", "breakMinutes", "changeHistory", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "Registro de asistencia",
+      "description": "Marca operativa de entrada/salida, tardanzas, ausencias y correcciones no destructivas.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "linkedUserId": { "type": "string", "maxLength": 128 },
+        "workDateIso": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "scheduleId": { "type": "string", "maxLength": 128 },
+        "scheduledStartTime": { "type": "string", "maxLength": 5 },
+        "checkInAt": { "type": "string", "format": "date-time" },
+        "checkOutAt": { "type": "string", "format": "date-time" },
+        "originalCheckInAt": { "type": "string", "format": "date-time" },
+        "originalCheckOutAt": { "type": "string", "format": "date-time" },
+        "workedMinutes": { "type": "number" },
+        "lateMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "completed", "absent_justified", "absent_unjustified"] },
+        "incidentNote": { "type": "string", "maxLength": 500 },
+        "absenceReason": { "type": "string", "maxLength": 500 },
+        "correctionRequestedAt": { "type": "string", "format": "date-time" },
+        "correctionReason": { "type": "string", "maxLength": 500 },
+        "correctionRequestedCheckIn": { "type": "string", "maxLength": 5 },
+        "correctionRequestedCheckOut": { "type": "string", "maxLength": 5 },
+        "correctionStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "correctionResolutionNote": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "employeeName", "workDateIso", "status", "correctionStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StaffRequest": {
+      "title": "Solicitud de personal",
+      "description": "Francos, licencias, vacaciones, avisos y cambios de turno con resolución trazable.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "linkedUserId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["day_off", "leave", "vacation", "absence", "late_arrival", "shift_swap", "other"] },
+        "startDateIso": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "endDateIso": { "type": "string", "maxLength": 10 },
+        "targetEmployeeId": { "type": "string", "maxLength": 128 },
+        "targetEmployeeName": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "cancelled"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 120 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "resolutionNotes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "employeeName", "type", "startDateIso", "reason", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StaffTask": {
+      "title": "Tarea del equipo",
+      "description": "Responsabilidades operativas y checklists asignados a empleados.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "instructions": { "type": "string", "maxLength": 800 },
+        "assigneeEmployeeIds": { "type": "array" },
+        "assigneeNames": { "type": "array" },
+        "assigneeUserIds": { "type": "array" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "dueDateIso": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "dueTime": { "type": "string", "maxLength": 5 },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "overdue", "cancelled"] },
+        "categoryTag": { "type": "string", "maxLength": 60 },
+        "checklist": { "type": "array" },
+        "completedBy": { "type": "string", "maxLength": 128 },
+        "completedByName": { "type": "string", "maxLength": 120 },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "assigneeEmployeeIds", "assigneeNames", "assigneeUserIds", "priority", "dueDateIso", "status", "checklist", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StaffTaskTemplate": {
+      "title": "Plantilla editable de checklist de tareas",
+      "description": "Plantillas operativas configurables (Apertura, Cierre, Generales).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "categoryTag": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "items": { "type": "array" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "categoryTag", "items", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "StaffPayment": {
+      "title": "Registro económico privado del personal",
+      "description": "Anticipos, adelantos, pagos y bonos reservados estrictamente a Dueño y Administrador.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "conceptType": { "type": "string", "enum": ["advance", "loan", "salary", "shift_payment", "bonus", "other"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "amount": { "type": "number" },
+        "paymentDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["pending", "paid", "settled", "voided"] },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mercadopago", "transfer", "debit_card", "credit_card", "card", "digital_wallet", "other"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "linkedCashMovementId": { "type": "string", "maxLength": 128 },
+        "linkedExpenseId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "employeeName", "conceptType", "description", "amount", "paymentDate", "status", "paymentMethod", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StaffNotification": {
+      "title": "Notificación interna del módulo Personal",
+      "description": "Avisos operativos para empleados o administradores sobre turnos, tareas y solicitudes.",
+      "type": "object",
+      "properties": {
+        "dedupKey": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "targetEmployeeId": { "type": "string", "maxLength": 128 },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "recipientScope": { "type": "string", "enum": ["admin", "employee"] },
+        "category": { "type": "string", "enum": ["task_assigned", "task_due", "shift_assigned", "shift_changed", "request_update", "attendance_incomplete", "staff_alert"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "entityType": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dedupKey", "recipientScope", "category", "title", "message", "read", "createdAt", "updatedAt"]
+    },
+    "StaffLaborEstimation": {
+      "title": "Estimación laboral y salarial orientativa",
+      "description": "Cálculo orientativo de sueldos, horas extras, SAC, vacaciones o liquidación final guardado por Dueño o Admin.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["salary", "hiring_guide", "overtime", "sac", "vacation", "final_settlement", "severance", "comparison"] },
+        "employeeId": { "type": "string", "maxLength": 128 },
+        "employeeName": { "type": "string", "maxLength": 120 },
+        "storeActivity": { "type": "string", "enum": ["supermercado", "almacen", "kiosco", "autoservicio", "indumentaria", "farmacia", "gastronomia", "panaderia", "heladeria", "otra"] },
+        "cctId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "cctName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "categoryName": { "type": "string", "maxLength": 160 },
+        "periodLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "grossTotal": { "type": "number" },
+        "netTotal": { "type": "number" },
+        "employerCostTotal": { "type": "number" },
+        "totalEstimated": { "type": "number" },
+        "formulaSummary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "sourceUsed": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "scaleValidFrom": { "type": "string", "maxLength": 10 },
+        "scaleValidTo": { "type": "string", "maxLength": 10 },
+        "scaleUpdatedAt": { "type": "string", "maxLength": 10 },
+        "queriedAtIso": { "type": "string", "maxLength": 10 },
+        "isOutdatedScale": { "type": "boolean" },
+        "warnings": { "type": "array" },
+        "lineItems": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kind", "storeActivity", "cctId", "cctName", "periodLabel", "grossTotal", "netTotal", "employerCostTotal", "totalEstimated", "formulaSummary", "sourceUsed", "scaleUpdatedAt", "queriedAtIso", "isOutdatedScale", "warnings", "lineItems", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LaborScaleOverride": {
+      "title": "Actualización local controlada de escala CCT",
+      "description": "Ajuste manual por comercio para actualizar una categoría cuando una escala CCT vence.",
+      "type": "object",
+      "properties": {
+        "cctId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "basicSalary": { "type": "number" },
+        "nonRemunerativeFixed": { "type": "number" },
+        "validFrom": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "validTo": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "sourceReference": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cctId", "categoryId", "basicSalary", "nonRemunerativeFixed", "validFrom", "validTo", "sourceReference", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "BusinessFiscalProfile": {
+      "title": "Perfil fiscal orientativo del comercio",
+      "description": "Configuración impositiva orientativa para Argentina (Monotributo, RI, IIBB, empleador) por comercio.",
+      "type": "object",
+      "properties": {
+        "taxRegime": { "type": "string", "enum": ["monotributo", "responsable_inscripto", "exento", "no_categorizado"] },
+        "monotributoCategory": { "type": "string", "maxLength": 16 },
+        "jurisdiction": { "type": "string", "enum": ["caba_agip", "buenos_aires_arba", "convenio_multilateral", "cordoba", "santa_fe", "mendoza", "otra_provincia"] },
+        "iibbCondition": { "type": "string", "enum": ["local", "convenio_multilateral", "simplificado", "exento"] },
+        "hasEmployees": { "type": "boolean" },
+        "cuitLastDigit": { "type": "number" },
+        "monthlyRecurringFixedEstimate": { "type": "number" },
+        "initialCashReserve": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taxRegime", "jurisdiction", "iibbCondition", "hasEmployees", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "TaxObligation": {
+      "title": "Obligación y vencimiento fiscal orientativo",
+      "description": "Seguimiento de vencimientos impositivos y previsionales (Monotributo, IVA, IIBB, F.931) sin automatización bancaria.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["monotributo", "iva", "iibb", "autonomos", "cargas_sociales_f931", "sac_prevision", "municipal_otro"] },
+        "periodLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "dueDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "estimatedAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "paid", "deferred", "not_applicable"] },
+        "paidAtIso": { "type": "string", "maxLength": 10 },
+        "officialPortalUrl": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "periodLabel", "dueDate", "estimatedAmount", "status", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "MarketCompetitor": {
+      "title": "Competidor o canal de referencia de mercado",
+      "description": "Comercio o canal competidor cargado por el usuario para comparar precios sin scraping falso.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "zoneOrChannel": { "type": "string", "maxLength": 120 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CompetitorPriceEntry": {
+      "title": "Registro histórico de precio de competencia",
+      "description": "Precio observado en competidor o fuente verificada por fecha y producto.",
+      "type": "object",
+      "properties": {
+        "competitorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "competitorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "competitorPrice": { "type": "number" },
+        "ownPriceSnapshot": { "type": "number" },
+        "observedDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "sourceType": { "type": "string", "enum": ["manual", "receipt_quote", "verified_url"] },
+        "sourceUrl": { "type": "string", "maxLength": 300 },
+        "sourceLabel": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["competitorId", "competitorName", "productId", "productName", "competitorPrice", "ownPriceSnapshot", "observedDate", "sourceType", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado (PII) del usuario."
+    },
+    "/users/{userId}/memberships/{businessId}": {
+      "schema": { "$ref": "#/entities/UserMembershipIndex" },
+      "description": "Índice privado de comercios a los que pertenece el usuario."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Documento principal del comercio."
+    },
+    "/businesses/{businessId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/BusinessMember" },
+      "description": "Membresías y roles RBAC del comercio."
+    },
+    "/businesses/{businessId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorías de productos del comercio."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo de productos, precios, costos y existencias."
+    },
+    "/businesses/{businessId}/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Historial inmutable de movimientos de stock."
+    },
+    "/businesses/{businessId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Clientes del comercio."
+    },
+    "/businesses/{businessId}/clientPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/ClientPayment" },
+      "description": "Historial inmutable de cobros de cuenta corriente."
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Proveedores del comercio."
+    },
+    "/businesses/{businessId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Ventas registradas del comercio."
+    },
+    "/businesses/{businessId}/sales/{saleId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/SaleItem" },
+      "description": "Ítems detallados de cada venta."
+    },
+    "/businesses/{businessId}/cashSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/CashSession" },
+      "description": "Sesiones de apertura y cierre de caja."
+    },
+    "/businesses/{businessId}/cashMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/CashMovement" },
+      "description": "Movimientos de ingreso y egreso en caja."
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Compras registradas a proveedores."
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/PurchaseItem" },
+      "description": "Ítems detallados de cada compra a proveedores."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Gastos operativos del comercio."
+    },
+    "/businesses/{businessId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos y entregas del comercio."
+    },
+    "/businesses/{businessId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Preferencias y configuración comercial."
+    },
+    "/businesses/{businessId}/priceHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/PriceHistoryEntry" },
+      "description": "Historial inmutable de costos y precios."
+    },
+    "/businesses/{businessId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/BusinessAlertRecord" },
+      "description": "Alertas comerciales inteligentes con estado leído/descartado."
+    },
+    "/businesses/{businessId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Registro inmutable de auditoría operativa."
+    },
+    "/businesses/{businessId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/BusinessSubscription" },
+      "description": "Plan comercial y estado de suscripción del negocio."
+    },
+    "/businesses/{businessId}/analyticsPreferences/{prefId}": {
+      "schema": { "$ref": "#/entities/AnalyticsPreference" },
+      "description": "Preferencias persistentes de gráficos y escalas por usuario."
+    },
+    "/businesses/{businessId}/supplierSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/SupplierSchedule" },
+      "description": "Calendario semanal de pedidos a proveedores."
+    },
+    "/businesses/{businessId}/shoppingList/{itemId}": {
+      "schema": { "$ref": "#/entities/ShoppingListItem" },
+      "description": "Lista inteligente de insumos de producción y productos para reventa."
+    },
+    "/businesses/{businessId}/supplyProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/SupplyConsumptionProfile" },
+      "description": "Consumo diario estimado y plazos de reposición cargados progresivamente."
+    },
+    "/businesses/{businessId}/communications/{commId}": {
+      "schema": { "$ref": "#/entities/CommunicationRecord" },
+      "description": "Centro de comunicaciones, plantillas WhatsApp y seguimiento con clientes, proveedores y equipo."
+    },
+    "/businesses/{businessId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Legajos del personal del comercio."
+    },
+    "/businesses/{businessId}/workSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/WorkSchedule" },
+      "description": "Horarios y turnos semanales del equipo."
+    },
+    "/businesses/{businessId}/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Registro operativo de entradas, salidas, tardanzas, ausencias y correcciones."
+    },
+    "/businesses/{businessId}/staffRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/StaffRequest" },
+      "description": "Solicitudes de días libres, licencias y cambios de turno."
+    },
+    "/businesses/{businessId}/staffTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StaffTask" },
+      "description": "Tareas y checklists asignados al equipo."
+    },
+    "/businesses/{businessId}/staffTaskTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/StaffTaskTemplate" },
+      "description": "Plantillas editables de checklist operativo."
+    },
+    "/businesses/{businessId}/staffPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/StaffPayment" },
+      "description": "Anticipos, adelantos y pagos privados del personal (restringido a dueño y admin)."
+    },
+    "/businesses/{businessId}/staffNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/StaffNotification" },
+      "description": "Notificaciones internas del módulo Personal."
+    },
+    "/businesses/{businessId}/staffLaborEstimations/{estimationId}": {
+      "schema": { "$ref": "#/entities/StaffLaborEstimation" },
+      "description": "Historial de estimaciones laborales y salariales orientativas (estricto Dueño y Admin)."
+    },
+    "/businesses/{businessId}/laborScaleOverrides/{overrideId}": {
+      "schema": { "$ref": "#/entities/LaborScaleOverride" },
+      "description": "Escalas salariales personalizadas o actualizadas por el dueño/admin del comercio."
+    },
+    "/businesses/{businessId}/fiscalProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/BusinessFiscalProfile" },
+      "description": "Perfil fiscal orientativo del comercio (Monotributo, RI, IIBB, empleador)."
+    },
+    "/businesses/{businessId}/taxObligations/{obligationId}": {
+      "schema": { "$ref": "#/entities/TaxObligation" },
+      "description": "Vencimientos impositivos y cargas sociales orientativas del comercio."
+    },
+    "/businesses/{businessId}/marketCompetitors/{competitorId}": {
+      "schema": { "$ref": "#/entities/MarketCompetitor" },
+      "description": "Competidores registrados por el comercio para seguimiento comparativo de precios."
+    },
+    "/businesses/{businessId}/competitorPrices/{entryId}": {
+      "schema": { "$ref": "#/entities/CompetitorPriceEntry" },
+      "description": "Historial de precios observados de competidores por producto y fecha."
+    }
+  }
+}

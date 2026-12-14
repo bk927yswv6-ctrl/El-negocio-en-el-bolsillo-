@@ -1,0 +1,2191 @@
+# ENB — Paquete 03: Integración técnica y base de datos
+
+Este documento reúne los archivos de texto del paquete de integración\. Se conserva la ruta original de cada archivo como encabezado\. Los contenidos SQL son borradores y especificaciones: no ejecutar ni aplicar sin auditar contra el esquema real\.
+
+## Archivo: `ENB_03_INTEGRACION/MANIFEST.json`
+
+```json
+{
+  "package": "ENB_03_INTEGRACION",
+  "version": "2.0",
+  "status": "borrador técnico para auditoría; no ejecutar en producción sin verificación",
+  "files": [
+    {
+      "path": "01_SQL_DIAGNOSTICO/ENB_DIAGNOSTICO_ESQUEMA.sql",
+      "bytes": 1559,
+      "sha256": "d782d76233f5e55b1c0eb2e4300f2b44c0702e4613b56a5e3f1a747cf6d3cf49"
+    },
+    {
+      "path": "02_RPC/ENB_RPC_001_security.sql",
+      "bytes": 993,
+      "sha256": "b60f46902cd7e107646d58c091e330f0396f7e4713c6a915c24b559b57594606"
+    },
+    {
+      "path": "02_RPC/ENB_RPC_002_sales_contract.md",
+      "bytes": 2013,
+      "sha256": "ca230527ed322d8e13747efdffdb63375b510f061dec0191cb9a8f7dda749320"
+    },
+    {
+      "path": "02_RPC/ENB_RPC_003_purchases.sql",
+      "bytes": 3930,
+      "sha256": "90c9b6f01c5c5a201e8b2e15ecb0bd901c7af4a452321ecb93860826e2fef742"
+    },
+    {
+      "path": "02_RPC/ENB_RPC_004_cash.sql",
+      "bytes": 5959,
+      "sha256": "81e5d789ed870c330ace7eda936aede8439db1ab5a1130e7c45d9c8cd752a9e3"
+    },
+    {
+      "path": "02_RPC/ENB_RPC_005_inventory.sql",
+      "bytes": 5628,
+      "sha256": "017d9d449ea3a10f82c57ac34a4011bab4f1482f3ccd8742e8dba8b80c314cee"
+    },
+    {
+      "path": "02_RPC/ENB_RPC_006_payments.sql",
+      "bytes": 8533,
+      "sha256": "e8390f7fabd5a61e19dc9ddedf2add6bf91968d1ae7dee1cbe82a63a61b00a84"
+    },
+    {
+      "path": "03_RLS/ENB_RLS_002_tenant_isolation.sql",
+      "bytes": 2277,
+      "sha256": "da9b92584339a5bb94716c67b41054e8799804380f9f4fd8260ea6c82c828dd6"
+    },
+    {
+      "path": "03_RLS/ENB_RLS_003_child_tables.sql",
+      "bytes": 1780,
+      "sha256": "ab5bb720210dad0108708bf630bfd8783cf029ec23fa361cc8d9c349931001ec"
+    },
+    {
+      "path": "03_RLS/ENB_RLS_004_roles.sql",
+      "bytes": 4608,
+      "sha256": "bb75272bb2576562ae1ef7011e9248906d4608325cc62106fffa5f5f1bea83e7"
+    },
+    {
+      "path": "03_RLS/ENB_RLS_005_financial_history.sql",
+      "bytes": 697,
+      "sha256": "0dc1b74702831780714b94be1fe215429e76ee4fd2d45ed6a5ff767f6cda65ce"
+    },
+    {
+      "path": "04_INTEGRACIONES/ENB_AUTH.js",
+      "bytes": 3207,
+      "sha256": "df9df6d1bd61c774516ac6cff4c75e120fd23bb04f767f746336065e87785107"
+    },
+    {
+      "path": "04_INTEGRACIONES/ENB_AUTH_INIT.js",
+      "bytes": 396,
+      "sha256": "3006656e0f410b748ae9f27eb2a8c0deb88d8d77c3547da563dfa33624ac82cf"
+    },
+    {
+      "path": "04_INTEGRACIONES/ENB_DB_CONTRACT.js",
+      "bytes": 2047,
+      "sha256": "dba3ede623234ed730948d62196550c68abb1eae78029761c530e320a00ac0f0"
+    },
+    {
+      "path": "04_INTEGRACIONES/ENB_INTEGRACION_001_CORE.js",
+      "bytes": 2035,
+      "sha256": "5719d0de6a78d294f5a504dd5602b1b1b5203f4c5c2c25655615ba0dd8b49859"
+    },
+    {
+      "path": "04_INTEGRACIONES/ENB_INTEGRACION_001_INVENTARIO_TECNICO.md",
+      "bytes": 4096,
+      "sha256": "b5c57346ebf108800af90dbc9d48ac7b4383732a4e480f053e3b497fa0a97267"
+    },
+    {
+      "path": "04_INTEGRACIONES/ENB_INTEGRACION_002_BOOTSTRAP.js",
+      "bytes": 1430,
+      "sha256": "83c61dc55e82b14a3669b164ec26a128d21a2cb23d6998eb5c8cb3695d84bd1f"
+    },
+    {
+      "path": "05_CALIDAD/ENB_ERRORS.js",
+      "bytes": 1741,
+      "sha256": "1099236dbeac8fdc8bb50c2780e93f6d88e8a9710fa358f17cc2ad5af96bb549"
+    },
+    {
+      "path": "05_CALIDAD/ENB_PRODUCTION_CHECKLIST.md",
+      "bytes": 2120,
+      "sha256": "8cb921ba56cec54b3b329bbcb5efed6d195c820c34c697e35358af9e52dd2d89"
+    },
+    {
+      "path": "05_CALIDAD/ENB_TESTS.js",
+      "bytes": 1768,
+      "sha256": "e01ae9d8efe5c1a1210e8a9b176074c24937cd6cb2eee6f396a37b8527c9fd87"
+    },
+    {
+      "path": "05_CALIDAD/ENB_VALIDATION.js",
+      "bytes": 3216,
+      "sha256": "7c27bf968598b6aef727a9f1058bb756324928579ad97dc543cc5075455cd918"
+    },
+    {
+      "path": "06_DOCUMENTACION/LEEME_ESTADO_Y_PENDIENTES.md",
+      "bytes": 2695,
+      "sha256": "d20dffe637b6bfb5163426023be48878a2e9d7a58e64eef2c959ba8ad4ef953c"
+    }
+  ]
+}
+```
+
+## Archivo: `ENB_03_INTEGRACION/02_RPC/ENB_RPC_004_cash.sql`
+
+```sql
+-- ENB_RPC_004_cash.sql
+-- BORRADOR PROVISIONAL: verificar cash_movements antes de ejecutar.
+-- Dependencia: ENB_RPC_001_security.sql
+
+create table if not exists public.enb_cash_sessions (
+    id uuid primary key default gen_random_uuid(),
+    business_id uuid not null,
+    opened_by uuid not null,
+    opened_at timestamptz not null default now(),
+    opening_amount numeric(14,2) not null default 0,
+    closed_by uuid,
+    closed_at timestamptz,
+    closing_amount numeric(14,2),
+    expected_amount numeric(14,2),
+    status text not null default 'open'
+        check (status in ('open', 'closed')),
+    created_at timestamptz not null default now(),
+    constraint enb_cash_opening_nonnegative check (opening_amount >= 0),
+    constraint enb_cash_closing_nonnegative
+        check (closing_amount is null or closing_amount >= 0)
+);
+
+create index if not exists enb_cash_sessions_business_idx
+on public.enb_cash_sessions (business_id, status);
+
+create unique index if not exists enb_cash_one_open_session
+on public.enb_cash_sessions (business_id)
+where status = 'open';
+
+alter table public.enb_cash_sessions enable row level security;
+revoke all on public.enb_cash_sessions from anon, authenticated;
+
+create or replace function public.cash_open(
+    p_business_id uuid,
+    p_opening_amount numeric
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_user_id uuid;
+    v_session_id uuid;
+begin
+    v_user_id := auth.uid();
+    if v_user_id is null then raise exception 'AUTH_REQUIRED'; end if;
+
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_opening_amount is null or p_opening_amount < 0 then
+        raise exception 'INVALID_OPENING_AMOUNT';
+    end if;
+
+    perform pg_advisory_xact_lock(hashtextextended(p_business_id::text, 0));
+
+    if exists (
+        select 1 from public.enb_cash_sessions s
+        where s.business_id = p_business_id and s.status = 'open'
+    ) then raise exception 'CASH_ALREADY_OPEN'; end if;
+
+    insert into public.enb_cash_sessions (
+        business_id, opened_by, opening_amount
+    ) values (p_business_id, v_user_id, p_opening_amount)
+    returning id into v_session_id;
+
+    return jsonb_build_object(
+        'success', true, 'session_id', v_session_id,
+        'opening_amount', p_opening_amount
+    );
+end;
+$$;
+
+create or replace function public.cash_manual(
+    p_business_id uuid,
+    p_amount numeric,
+    p_movement_type text,
+    p_description text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_user_id uuid;
+    v_session_id uuid;
+    v_movement_id uuid;
+begin
+    v_user_id := auth.uid();
+    if v_user_id is null then raise exception 'AUTH_REQUIRED'; end if;
+
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_amount is null or p_amount <= 0 then raise exception 'INVALID_AMOUNT'; end if;
+    if p_movement_type not in ('income', 'expense') then
+        raise exception 'INVALID_MOVEMENT_TYPE';
+    end if;
+
+    select s.id into v_session_id
+    from public.enb_cash_sessions s
+    where s.business_id = p_business_id and s.status = 'open'
+    for update;
+
+    if v_session_id is null then raise exception 'CASH_NOT_OPEN'; end if;
+
+    insert into public.cash_movements (
+        business_id, amount, movement_type, description, created_by, created_at
+    ) values (
+        p_business_id, p_amount, p_movement_type, p_description, v_user_id, now()
+    )
+    returning id into v_movement_id;
+
+    return jsonb_build_object(
+        'success', true, 'movement_id', v_movement_id,
+        'session_id', v_session_id
+    );
+end;
+$$;
+
+create or replace function public.cash_close(
+    p_business_id uuid,
+    p_closing_amount numeric
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_user_id uuid;
+    v_session public.enb_cash_sessions%rowtype;
+    v_income numeric(14,2);
+    v_expense numeric(14,2);
+    v_expected numeric(14,2);
+    v_difference numeric(14,2);
+begin
+    v_user_id := auth.uid();
+    if v_user_id is null then raise exception 'AUTH_REQUIRED'; end if;
+
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_closing_amount is null or p_closing_amount < 0 then
+        raise exception 'INVALID_CLOSING_AMOUNT';
+    end if;
+
+    select * into v_session
+    from public.enb_cash_sessions s
+    where s.business_id = p_business_id and s.status = 'open'
+    for update;
+
+    if not found then raise exception 'CASH_NOT_OPEN'; end if;
+
+    select
+        coalesce(sum(case when movement_type = 'income' then amount else 0 end), 0),
+        coalesce(sum(case when movement_type = 'expense' then amount else 0 end), 0)
+    into v_income, v_expense
+    from public.cash_movements
+    where business_id = p_business_id
+      and created_at >= v_session.opened_at;
+
+    v_expected := v_session.opening_amount + v_income - v_expense;
+    v_difference := p_closing_amount - v_expected;
+
+    update public.enb_cash_sessions
+    set closed_by = v_user_id, closed_at = now(),
+        closing_amount = p_closing_amount,
+        expected_amount = v_expected, status = 'closed'
+    where id = v_session.id;
+
+    return jsonb_build_object(
+        'success', true, 'session_id', v_session.id,
+        'opening_amount', v_session.opening_amount,
+        'income', v_income, 'expense', v_expense,
+        'expected_amount', v_expected,
+        'closing_amount', p_closing_amount,
+        'difference', v_difference
+    );
+end;
+$$;
+
+revoke all on function public.cash_open(uuid, numeric) from public, anon;
+revoke all on function public.cash_manual(uuid, numeric, text, text) from public, anon;
+revoke all on function public.cash_close(uuid, numeric) from public, anon;
+grant execute on function public.cash_open(uuid, numeric) to authenticated;
+grant execute on function public.cash_manual(uuid, numeric, text, text) to authenticated;
+grant execute on function public.cash_close(uuid, numeric) to authenticated;
+```
+
+## Archivo: `ENB_03_INTEGRACION/02_RPC/ENB_RPC_005_inventory.sql`
+
+```sql
+-- ENB_RPC_005_inventory.sql
+-- BORRADOR PROVISIONAL. VERIFICAR ESQUEMA ANTES DE EJECUTAR.
+-- Dependencia: public.enb_assert_business_access(uuid)
+
+create table if not exists public.enb_inventory_movements (
+    id uuid primary key default gen_random_uuid(),
+    business_id uuid not null,
+    product_id uuid not null,
+    branch_id uuid,
+    movement_type text not null check (
+        movement_type in ('entry', 'exit', 'adjustment', 'transfer_in', 'transfer_out')
+    ),
+    quantity numeric(14,3) not null,
+    previous_stock numeric(14,3) not null,
+    resulting_stock numeric(14,3) not null,
+    reference_id uuid,
+    description text,
+    created_by uuid not null,
+    created_at timestamptz not null default now(),
+    constraint enb_inventory_quantity_positive check (quantity > 0)
+);
+
+create index if not exists enb_inventory_business_product_idx
+on public.enb_inventory_movements (business_id, product_id, created_at desc);
+
+alter table public.enb_inventory_movements enable row level security;
+revoke all on public.enb_inventory_movements from public, anon, authenticated;
+
+create or replace function public.inventory_move(
+    p_business_id uuid, p_product_id uuid, p_movement_type text,
+    p_quantity numeric, p_description text default null,
+    p_branch_id uuid default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_user_id uuid;
+    v_previous numeric(14,3);
+    v_result numeric(14,3);
+    v_movement_id uuid;
+begin
+    v_user_id := auth.uid();
+    if v_user_id is null then raise exception 'AUTH_REQUIRED'; end if;
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_quantity is null or p_quantity <= 0 then raise exception 'INVALID_QUANTITY'; end if;
+    if p_movement_type not in ('entry', 'exit', 'adjustment') then
+        raise exception 'INVALID_MOVEMENT_TYPE';
+    end if;
+
+    if p_branch_id is not null and not exists (
+        select 1 from public.branches b
+        where b.id = p_branch_id and b.business_id = p_business_id
+    ) then raise exception 'BRANCH_NOT_FOUND'; end if;
+
+    select p.stock into v_previous
+    from public.products p
+    where p.id = p_product_id and p.business_id = p_business_id
+    for update;
+
+    if not found then raise exception 'PRODUCT_NOT_FOUND'; end if;
+    v_previous := coalesce(v_previous, 0);
+
+    if p_movement_type = 'entry' then
+        v_result := v_previous + p_quantity;
+    elsif p_movement_type = 'exit' then
+        v_result := v_previous - p_quantity;
+    else
+        v_result := p_quantity;
+    end if;
+
+    if v_result < 0 then raise exception 'INSUFFICIENT_STOCK'; end if;
+
+    update public.products set stock = v_result
+    where id = p_product_id and business_id = p_business_id;
+
+    insert into public.enb_inventory_movements (
+        business_id, product_id, branch_id, movement_type, quantity,
+        previous_stock, resulting_stock, description, created_by
+    ) values (
+        p_business_id, p_product_id, p_branch_id, p_movement_type, p_quantity,
+        v_previous, v_result, p_description, v_user_id
+    ) returning id into v_movement_id;
+
+    return jsonb_build_object(
+        'success', true, 'movement_id', v_movement_id,
+        'previous_stock', v_previous, 'resulting_stock', v_result
+    );
+end;
+$$;
+
+create or replace function public.inventory_transfer(
+    p_business_id uuid, p_product_id uuid,
+    p_source_branch uuid, p_destination_branch uuid, p_quantity numeric
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    perform public.enb_assert_business_access(p_business_id);
+    if p_source_branch = p_destination_branch then raise exception 'SAME_BRANCH'; end if;
+    if p_quantity is null or p_quantity <= 0 then raise exception 'INVALID_QUANTITY'; end if;
+
+    if not exists (
+        select 1 from public.branches
+        where id = p_source_branch and business_id = p_business_id
+    ) or not exists (
+        select 1 from public.branches
+        where id = p_destination_branch and business_id = p_business_id
+    ) then raise exception 'BRANCH_NOT_FOUND'; end if;
+
+    raise exception 'BRANCH_STOCK_MODEL_REQUIRED: implement per-branch stock before enabling transfers';
+end;
+$$;
+
+create or replace function public.inventory_history(
+    p_business_id uuid, p_product_id uuid, p_limit integer default 50
+)
+returns setof jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    perform public.enb_assert_business_access(p_business_id);
+    return query
+    select jsonb_build_object(
+        'id', m.id, 'product_id', m.product_id, 'branch_id', m.branch_id,
+        'movement_type', m.movement_type, 'quantity', m.quantity,
+        'previous_stock', m.previous_stock, 'resulting_stock', m.resulting_stock,
+        'description', m.description, 'created_at', m.created_at
+    )
+    from public.enb_inventory_movements m
+    where m.business_id = p_business_id and m.product_id = p_product_id
+    order by m.created_at desc
+    limit greatest(1, least(coalesce(p_limit, 50), 200));
+end;
+$$;
+
+revoke all on function public.inventory_move(uuid, uuid, text, numeric, text, uuid) from public, anon;
+revoke all on function public.inventory_transfer(uuid, uuid, uuid, uuid, numeric) from public, anon;
+revoke all on function public.inventory_history(uuid, uuid, integer) from public, anon;
+grant execute on function public.inventory_move(uuid, uuid, text, numeric, text, uuid) to authenticated;
+grant execute on function public.inventory_transfer(uuid, uuid, uuid, uuid, numeric) to authenticated;
+grant execute on function public.inventory_history(uuid, uuid, integer) to authenticated;
+```
+
+## Archivo: `ENB_03_INTEGRACION/02_RPC/ENB_RPC_003_purchases.sql`
+
+```sql
+-- ENB_RPC_003_purchases.sql
+-- BORRADOR PROVISIONAL: verificar columnas antes de ejecutar.
+--
+-- Dependencia:
+-- ENB_RPC_001_security.sql
+-- Función esperada: enb_assert_business_access(uuid)
+--
+-- Tablas/columnas esperadas:
+-- suppliers: id, business_id
+-- products: id, business_id, stock, cost_price
+-- purchases: id, business_id, supplier_id, total,
+--             status, purchased_at, created_by
+-- purchase_items: purchase_id, product_id, quantity,
+--                 unit_cost, line_total
+
+create or replace function public.purchases_create(
+    p_business_id uuid,
+    p_supplier_id uuid,
+    p_items jsonb,
+    p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_user_id uuid;
+    v_purchase_id uuid;
+    v_item jsonb;
+    v_product_id uuid;
+    v_quantity numeric;
+    v_unit_cost numeric;
+    v_line_total numeric;
+    v_total numeric := 0;
+    v_product_count integer := 0;
+begin
+    v_user_id := auth.uid();
+
+    if v_user_id is null then
+        raise exception 'AUTH_REQUIRED';
+    end if;
+
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_supplier_id is not null and not exists (
+        select 1
+        from public.suppliers s
+        where s.id = p_supplier_id
+          and s.business_id = p_business_id
+    ) then
+        raise exception 'SUPPLIER_NOT_FOUND';
+    end if;
+
+    if p_items is null
+       or jsonb_typeof(p_items) <> 'array'
+       or jsonb_array_length(p_items) = 0 then
+        raise exception 'INVALID_PURCHASE_ITEMS';
+    end if;
+
+    for v_item in
+        select value from jsonb_array_elements(p_items)
+    loop
+        v_product_id := (v_item->>'product_id')::uuid;
+        v_quantity := (v_item->>'quantity')::numeric;
+        v_unit_cost := (v_item->>'unit_cost')::numeric;
+
+        if v_quantity is null or v_quantity <= 0 then
+            raise exception 'INVALID_QUANTITY';
+        end if;
+
+        if v_unit_cost is null or v_unit_cost < 0 then
+            raise exception 'INVALID_UNIT_COST';
+        end if;
+
+        perform 1
+        from public.products p
+        where p.id = v_product_id
+          and p.business_id = p_business_id
+        for update;
+
+        if not found then
+            raise exception 'PRODUCT_NOT_FOUND: %', v_product_id;
+        end if;
+
+        v_line_total := v_quantity * v_unit_cost;
+        v_total := v_total + v_line_total;
+        v_product_count := v_product_count + 1;
+    end loop;
+
+    if v_product_count = 0 then
+        raise exception 'EMPTY_PURCHASE';
+    end if;
+
+    insert into public.purchases (
+        business_id, supplier_id, total, status,
+        purchased_at, created_by
+    )
+    values (
+        p_business_id, p_supplier_id, v_total,
+        'registered', now(), v_user_id
+    )
+    returning id into v_purchase_id;
+
+    for v_item in
+        select value from jsonb_array_elements(p_items)
+    loop
+        v_product_id := (v_item->>'product_id')::uuid;
+        v_quantity := (v_item->>'quantity')::numeric;
+        v_unit_cost := (v_item->>'unit_cost')::numeric;
+        v_line_total := v_quantity * v_unit_cost;
+
+        insert into public.purchase_items (
+            purchase_id, product_id, quantity, unit_cost, line_total
+        )
+        values (
+            v_purchase_id, v_product_id, v_quantity,
+            v_unit_cost, v_line_total
+        );
+
+        update public.products
+        set stock = coalesce(stock, 0) + v_quantity,
+            cost_price = v_unit_cost
+        where id = v_product_id
+          and business_id = p_business_id;
+    end loop;
+
+    return jsonb_build_object(
+        'success', true,
+        'purchase_id', v_purchase_id,
+        'total', v_total,
+        'items_count', v_product_count
+    );
+end;
+$$;
+
+revoke all on function public.purchases_create(uuid, uuid, jsonb, text)
+from public, anon;
+
+grant execute on function public.purchases_create(uuid, uuid, jsonb, text)
+to authenticated;
+```
+
+## Archivo: `ENB_03_INTEGRACION/02_RPC/ENB_RPC_002_sales_contract.md`
+
+```markdown
+# ENB_RPC_002 — Contrato de operaciones comerciales (ventas)
+
+**Tipo de archivo:** especificación funcional. No contiene funciones SQL ejecutables.
+
+## 1. `sales_create`
+Registrar una venta completa en una sola transacción.
+
+Entradas previstas:
+- `p_business_id`
+- `p_items`: productos, cantidades y precios propuestos
+- `p_client_id`: opcional
+- `p_payment_method`: método permitido
+- `p_idempotency_key`: identificador único
+
+Proceso obligatorio:
+1. Comprobar autenticación y pertenencia al negocio.
+2. Comprobar permisos para vender.
+3. Validar productos, cantidades y precios en servidor.
+4. Bloquear filas de inventario necesarias.
+5. Comprobar stock disponible.
+6. Calcular importes en servidor; no confiar en el total del navegador.
+7. Crear venta e ítems.
+8. Descontar stock.
+9. Registrar pagos y movimientos financieros correspondientes.
+10. Guardar la clave de idempotencia y auditoría.
+
+Resultado previsto: `sale_id`, `total`, `status`, `created_at`.
+
+## 2. `sales_add_payment`
+Agregar un pago a una venta existente:
+- comprobar negocio, permisos y estado cobrable;
+- bloquear la venta;
+- validar importe y método;
+- impedir duplicados mediante idempotencia;
+- recalcular saldo pendiente;
+- registrar caja si el medio de pago corresponde.
+
+## 3. `sales_void`
+Anular sin borrar físicamente:
+- verificar permisos y que la venta pueda anularse;
+- impedir doble anulación;
+- revertir stock de forma controlada;
+- registrar reversión financiera;
+- conservar historial, motivo, usuario y fecha.
+
+## 4. Reglas transversales
+- Transacciones atómicas: si una etapa falla, se revierte todo.
+- Validación y autorización en servidor/base de datos.
+- Claves de idempotencia con restricción única.
+- Auditoría de operaciones críticas.
+- No aceptar precios, stock ni totales como datos confiables del navegador.
+- Ninguna operación puede afectar otro negocio.
+
+## Estado
+Contrato funcional pendiente de implementación SQL y pruebas contra el esquema real. No ejecutar este Markdown en Supabase.
+```
+
+## Archivo: `ENB_03_INTEGRACION/02_RPC/ENB_RPC_006_payments.sql`
+
+```sql
+-- ENB_RPC_006_payments.sql
+-- BORRADOR PROVISIONAL: verificar esquema antes de ejecutar.
+--
+-- Dependencias:
+--   ENB_RPC_001_security.sql
+-- Supuestos externos:
+--   public.sales(id, business_id, total)
+--   public.purchases(id, business_id, total)
+--   auth.uid() disponible (Supabase).
+--
+-- Este archivo crea una tabla de pagos independiente para evitar
+-- escribir directamente en cash_movements, cuyo esquema debe verificarse.
+-- No procesa reembolsos en Mercado Pago ni mueve dinero externamente.
+
+begin;
+
+create table if not exists public.enb_payment_records (
+    id uuid primary key default gen_random_uuid(),
+    business_id uuid not null,
+    document_type text not null check (document_type in ('sale','purchase')),
+    document_id uuid not null,
+    amount numeric(14,2) not null check (amount > 0),
+    payment_method text not null,
+    external_reference text,
+    idempotency_key text not null,
+    status text not null default 'registered'
+        check (status in ('registered','reversed')),
+    notes text,
+    created_by uuid not null,
+    created_at timestamptz not null default now(),
+    reversed_by uuid,
+    reversed_at timestamptz,
+    reversal_reason text,
+    constraint enb_payment_idempotency_unique
+        unique (business_id, idempotency_key)
+);
+
+create index if not exists enb_payment_document_idx
+on public.enb_payment_records
+    (business_id, document_type, document_id, created_at desc);
+
+alter table public.enb_payment_records enable row level security;
+revoke all on public.enb_payment_records from public, anon, authenticated;
+
+-- Registra un pago asociado a una venta o compra.
+create or replace function public.payment_register(
+    p_business_id uuid,
+    p_document_type text,
+    p_document_id uuid,
+    p_amount numeric,
+    p_payment_method text,
+    p_idempotency_key text,
+    p_external_reference text default null,
+    p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+    v_user uuid;
+    v_total numeric(14,2);
+    v_paid numeric(14,2);
+    v_payment_id uuid;
+    v_existing public.enb_payment_records%rowtype;
+begin
+    v_user := auth.uid();
+    if v_user is null then
+        raise exception 'AUTH_REQUIRED' using errcode = '42501';
+    end if;
+
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_document_type not in ('sale','purchase') then
+        raise exception 'INVALID_DOCUMENT_TYPE';
+    end if;
+    if p_document_id is null then
+        raise exception 'DOCUMENT_REQUIRED';
+    end if;
+    if p_amount is null or p_amount <= 0 then
+        raise exception 'INVALID_AMOUNT';
+    end if;
+    if nullif(trim(p_payment_method), '') is null then
+        raise exception 'PAYMENT_METHOD_REQUIRED';
+    end if;
+    if nullif(trim(p_idempotency_key), '') is null then
+        raise exception 'IDEMPOTENCY_KEY_REQUIRED';
+    end if;
+
+    -- Serializa operaciones sobre el documento.
+    if p_document_type = 'sale' then
+        select s.total into v_total
+        from public.sales s
+        where s.id = p_document_id
+          and s.business_id = p_business_id
+        for update;
+    else
+        select p.total into v_total
+        from public.purchases p
+        where p.id = p_document_id
+          and p.business_id = p_business_id
+        for update;
+    end if;
+
+    if not found then
+        raise exception 'DOCUMENT_NOT_FOUND';
+    end if;
+    if v_total is null or v_total < 0 then
+        raise exception 'INVALID_DOCUMENT_TOTAL';
+    end if;
+
+    select * into v_existing
+    from public.enb_payment_records r
+    where r.business_id = p_business_id
+      and r.idempotency_key = p_idempotency_key;
+
+    if found then
+        if v_existing.document_type <> p_document_type
+           or v_existing.document_id <> p_document_id
+           or v_existing.amount <> p_amount then
+            raise exception 'IDEMPOTENCY_KEY_CONFLICT';
+        end if;
+        return jsonb_build_object(
+            'success', true,
+            'duplicate', true,
+            'payment_id', v_existing.id,
+            'status', v_existing.status
+        );
+    end if;
+
+    select coalesce(sum(r.amount),0) into v_paid
+    from public.enb_payment_records r
+    where r.business_id = p_business_id
+      and r.document_type = p_document_type
+      and r.document_id = p_document_id
+      and r.status = 'registered';
+
+    if v_paid + p_amount > v_total then
+        raise exception 'PAYMENT_EXCEEDS_BALANCE';
+    end if;
+
+    insert into public.enb_payment_records (
+        business_id, document_type, document_id, amount,
+        payment_method, external_reference, idempotency_key,
+        notes, created_by
+    ) values (
+        p_business_id, p_document_type, p_document_id, p_amount,
+        trim(p_payment_method), p_external_reference,
+        trim(p_idempotency_key), p_notes, v_user
+    )
+    returning id into v_payment_id;
+
+    return jsonb_build_object(
+        'success', true,
+        'duplicate', false,
+        'payment_id', v_payment_id,
+        'amount', p_amount,
+        'paid_total', v_paid + p_amount,
+        'balance', v_total - (v_paid + p_amount)
+    );
+end;
+$function$;
+
+-- Devuelve total, pagos vigentes y saldo de una venta o compra.
+create or replace function public.payment_balance(
+    p_business_id uuid,
+    p_document_type text,
+    p_document_id uuid
+)
+returns jsonb
+language plpgsql
+security definer
+stable
+set search_path = ''
+as $function$
+declare
+    v_total numeric(14,2);
+    v_paid numeric(14,2);
+begin
+    perform public.enb_assert_business_access(p_business_id);
+
+    if p_document_type = 'sale' then
+        select s.total into v_total
+        from public.sales s
+        where s.id = p_document_id and s.business_id = p_business_id;
+    elsif p_document_type = 'purchase' then
+        select p.total into v_total
+        from public.purchases p
+        where p.id = p_document_id and p.business_id = p_business_id;
+    else
+        raise exception 'INVALID_DOCUMENT_TYPE';
+    end if;
+
+    if not found then
+        raise exception 'DOCUMENT_NOT_FOUND';
+    end if;
+
+    select coalesce(sum(r.amount),0) into v_paid
+    from public.enb_payment_records r
+    where r.business_id = p_business_id
+      and r.document_type = p_document_type
+      and r.document_id = p_document_id
+      and r.status = 'registered';
+
+    return jsonb_build_object(
+        'document_total', v_total,
+        'paid_total', v_paid,
+        'balance', v_total - v_paid
+    );
+end;
+$function$;
+
+-- Anula el registro de pago, conservando su historial.
+-- No realiza un reembolso en el proveedor de pagos.
+create or replace function public.payment_reverse(
+    p_business_id uuid,
+    p_payment_id uuid,
+    p_reason text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+    v_user uuid;
+    v_payment public.enb_payment_records%rowtype;
+begin
+    v_user := auth.uid();
+    if v_user is null then
+        raise exception 'AUTH_REQUIRED' using errcode = '42501';
+    end if;
+
+    perform public.enb_assert_business_access(p_business_id);
+
+    if nullif(trim(p_reason), '') is null then
+        raise exception 'REVERSAL_REASON_REQUIRED';
+    end if;
+
+    select * into v_payment
+    from public.enb_payment_records r
+    where r.id = p_payment_id
+      and r.business_id = p_business_id
+    for update;
+
+    if not found then
+        raise exception 'PAYMENT_NOT_FOUND';
+    end if;
+    if v_payment.status = 'reversed' then
+        return jsonb_build_object(
+            'success', true,
+            'already_reversed', true,
+            'payment_id', v_payment.id
+        );
+    end if;
+
+    update public.enb_payment_records
+    set status = 'reversed',
+        reversed_by = v_user,
+        reversed_at = now(),
+        reversal_reason = trim(p_reason)
+    where id = v_payment.id;
+
+    return jsonb_build_object(
+        'success', true,
+        'payment_id', v_payment.id,
+        'status', 'reversed'
+    );
+end;
+$function$;
+
+revoke all on function public.payment_register(
+    uuid, text, uuid, numeric, text, text, text, text
+) from public, anon;
+revoke all on function public.payment_balance(uuid, text, uuid)
+from public, anon;
+revoke all on function public.payment_reverse(uuid, uuid, text)
+from public, anon;
+
+grant execute on function public.payment_register(
+    uuid, text, uuid, numeric, text, text, text, text
+) to authenticated;
+grant execute on function public.payment_balance(uuid, text, uuid)
+to authenticated;
+grant execute on function public.payment_reverse(uuid, uuid, text)
+to authenticated;
+
+commit;
+```
+
+## Archivo: `ENB_03_INTEGRACION/02_RPC/ENB_RPC_001_security.sql`
+
+```sql
+-- ENB_RPC_001_security.sql
+-- Fundamento de seguridad para las RPC de ENB.
+-- BORRADOR: verificar columnas y RLS antes de ejecutar.
+
+begin;
+
+create or replace function public.enb_assert_business_access(
+    p_business_id uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+    if auth.uid() is null then
+        raise exception 'AUTH_REQUIRED' using errcode = '42501';
+    end if;
+
+    if p_business_id is null then
+        raise exception 'BUSINESS_REQUIRED' using errcode = '22004';
+    end if;
+
+    if not exists (
+        select 1
+        from public.business_members bm
+        where bm.business_id = p_business_id
+          and bm.user_id = auth.uid()
+    ) then
+        raise exception 'BUSINESS_ACCESS_DENIED' using errcode = '42501';
+    end if;
+end;
+$function$;
+
+revoke all on function public.enb_assert_business_access(uuid)
+from public, anon;
+
+grant execute on function public.enb_assert_business_access(uuid)
+to authenticated;
+
+commit;
+```
+
+## Archivo: `ENB_03_INTEGRACION/01_SQL_DIAGNOSTICO/ENB_DIAGNOSTICO_ESQUEMA.sql`
+
+```sql
+SELECT jsonb_pretty(
+  jsonb_build_object(
+    'tables', (
+      SELECT jsonb_agg(
+        jsonb_build_object(
+          'table', c.table_name,
+          'column', c.column_name,
+          'type', c.data_type,
+          'nullable', c.is_nullable,
+          'default', c.column_default
+        )
+        ORDER BY c.table_name, c.ordinal_position
+      )
+      FROM information_schema.columns c
+      WHERE c.table_schema = 'public'
+    ),
+    'constraints', (
+      SELECT jsonb_agg(
+        jsonb_build_object(
+          'table', tc.table_name,
+          'name', tc.constraint_name,
+          'type', tc.constraint_type
+        )
+      )
+      FROM information_schema.table_constraints tc
+      WHERE tc.table_schema = 'public'
+    ),
+    'rls', (
+      SELECT jsonb_agg(
+        jsonb_build_object(
+          'table', schemaname || '.' || tablename,
+          'enabled', rowsecurity
+        )
+      )
+      FROM pg_tables
+      WHERE schemaname = 'public'
+    ),
+    'policies', (
+      SELECT jsonb_agg(
+        jsonb_build_object(
+          'table', tablename,
+          'name', policyname,
+          'command', cmd,
+          'using', qual,
+          'check', with_check
+        )
+      )
+      FROM pg_policies
+      WHERE schemaname = 'public'
+    ),
+    'functions', (
+      SELECT jsonb_agg(
+        jsonb_build_object(
+          'name', p.proname,
+          'arguments', pg_get_function_identity_arguments(p.oid)
+        )
+      )
+      FROM pg_proc p
+      JOIN pg_namespace n ON n.oid = p.pronamespace
+      WHERE n.nspname = 'public'
+    )
+  )
+);
+```
+
+## Archivo: `ENB_03_INTEGRACION/06_DOCUMENTACION/LEEME_ESTADO_Y_PENDIENTES.md`
+
+```markdown
+# ENB — Paquete 03 de integración (actualización)
+
+## Incorporaciones de esta versión
+- RPC 001: control de pertenencia a negocio (`enb_assert_business_access`).
+- RPC 002: contrato funcional de ventas (especificación Markdown; todavía no es SQL).
+- RPC 003: compras.
+- RPC 004: caja.
+- RPC 005: inventario.
+- RPC 006: registro, consulta y reversión lógica de pagos (borrador).
+- RLS 002–005: aislamiento, tablas hijas, roles y protección del historial financiero.
+- Integración 001: núcleo común y eventos.
+- Integración 002: bootstrap de Supabase, ENB_DB y ENB_AUTH.
+- Contrato de datos, autenticación, validaciones, errores y pruebas.
+- Diagnóstico SQL e inventario técnico.
+
+## Importante: qué significa “incluido”
+Los archivos se han reunido y redactado como base de integración. No significa que estén aplicados en Supabase ni que hayan pasado pruebas de integración reales. Los comentarios `BORRADOR` y las suposiciones de columnas son deliberados.
+
+## Dependencias y supuestos que deben verificarse
+1. RPC 001 y RPC 003–006 requieren `business_members(business_id,user_id)` y acceso a `auth.uid()`.
+2. RPC 003 presupone columnas concretas en `products`, `purchases`, `purchase_items` y `suppliers`.
+3. RPC 004 presupone una tabla `cash_movements` con las columnas mencionadas en el propio archivo.
+4. RPC 005 presupone `products.stock` y `branches`.
+5. RPC 006 presupone `sales.total` y `purchases.total`; crea `enb_payment_records`. No integra caja ni ejecuta reembolsos externos.
+6. RLS 002–005 requiere revisar funciones, roles y columnas reales. En particular, las políticas restrictivas de RLS se combinan con las permisivas existentes y deben probarse con usuarios de cada rol.
+7. Integración 002 requiere que se carguen previamente Supabase JS v2, ENB_CORE, ENB_DB_CONTRACT y ENB_AUTH.
+8. ENB_VALIDATION es validación de interfaz; nunca sustituye validaciones del servidor.
+
+## Orden sugerido de revisión (no ejecutar automáticamente)
+1. Ejecutar solo el diagnóstico de esquema en un entorno de lectura.
+2. Comparar tablas, columnas, claves foráneas, funciones, RLS y políticas con los supuestos.
+3. Corregir migraciones y probarlas en un proyecto Supabase de desarrollo.
+4. Probar aislamiento con dos negocios y usuarios distintos.
+5. Probar roles, concurrencia, idempotencia, reversas y transacciones.
+6. Recién después planificar despliegue.
+
+## No incluido como implementación final
+- RPC 002 SQL de ventas: el archivo es contrato funcional.
+- Integración real de Mercado Pago, ARCA, WhatsApp ni servicios externos.
+- Pruebas automatizadas contra una instancia Supabase real.
+- Migraciones definitivas certificadas para producción.
+```
+
+## Archivo: `ENB_03_INTEGRACION/06_DOCUMENTACION/INDICE_ARCHIVOS.md`
+
+```markdown
+# Índice — ENB_03_INTEGRACION (v2)
+
+- `01_SQL_DIAGNOSTICO/ENB_DIAGNOSTICO_ESQUEMA.sql` — 1559 bytes
+- `02_RPC/ENB_RPC_001_security.sql` — 993 bytes
+- `02_RPC/ENB_RPC_002_sales_contract.md` — 2013 bytes
+- `02_RPC/ENB_RPC_003_purchases.sql` — 3930 bytes
+- `02_RPC/ENB_RPC_004_cash.sql` — 5959 bytes
+- `02_RPC/ENB_RPC_005_inventory.sql` — 5628 bytes
+- `02_RPC/ENB_RPC_006_payments.sql` — 8533 bytes
+- `03_RLS/ENB_RLS_002_tenant_isolation.sql` — 2277 bytes
+- `03_RLS/ENB_RLS_003_child_tables.sql` — 1780 bytes
+- `03_RLS/ENB_RLS_004_roles.sql` — 4608 bytes
+- `03_RLS/ENB_RLS_005_financial_history.sql` — 697 bytes
+- `04_INTEGRACIONES/ENB_AUTH.js` — 3207 bytes
+- `04_INTEGRACIONES/ENB_AUTH_INIT.js` — 396 bytes
+- `04_INTEGRACIONES/ENB_DB_CONTRACT.js` — 2047 bytes
+- `04_INTEGRACIONES/ENB_INTEGRACION_001_CORE.js` — 2035 bytes
+- `04_INTEGRACIONES/ENB_INTEGRACION_001_INVENTARIO_TECNICO.md` — 4096 bytes
+- `04_INTEGRACIONES/ENB_INTEGRACION_002_BOOTSTRAP.js` — 1430 bytes
+- `05_CALIDAD/ENB_ERRORS.js` — 1741 bytes
+- `05_CALIDAD/ENB_PRODUCTION_CHECKLIST.md` — 2120 bytes
+- `05_CALIDAD/ENB_TESTS.js` — 1768 bytes
+- `05_CALIDAD/ENB_VALIDATION.js` — 3216 bytes
+- `06_DOCUMENTACION/LEEME_ESTADO_Y_PENDIENTES.md` — 2695 bytes
+
+**Estado:** borrador técnico. Ver `06_DOCUMENTACION/LEEME_ESTADO_Y_PENDIENTES.md` antes de usar.
+```
+
+## Archivo: `ENB_03_INTEGRACION/03_RLS/ENB_RLS_005_financial_history.sql`
+
+```sql
+-- ENB_RLS_005_financial_history.sql
+-- Impide borrar directamente registros financieros.
+-- Las anulaciones se realizarán mediante RPC.
+
+begin;
+
+drop policy if exists enb_role_delete_guard on public.sales;
+create policy enb_role_delete_guard
+on public.sales
+as restrictive for delete to authenticated
+using (false);
+
+drop policy if exists enb_role_delete_guard on public.purchases;
+create policy enb_role_delete_guard
+on public.purchases
+as restrictive for delete to authenticated
+using (false);
+
+drop policy if exists enb_role_delete_guard on public.cash_movements;
+create policy enb_role_delete_guard
+on public.cash_movements
+as restrictive for delete to authenticated
+using (false);
+
+commit;
+```
+
+## Archivo: `ENB_03_INTEGRACION/03_RLS/ENB_RLS_004_roles.sql`
+
+```sql
+-- ENB_RLS_004_roles.sql
+-- BORRADOR: verificar business_members.role y los roles reales.
+
+begin;
+
+create or replace function public.enb_has_business_role(
+    p_business_id uuid, p_allowed_roles text[]
+)
+returns boolean
+language sql stable security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.business_members bm
+        where bm.business_id = p_business_id
+          and bm.user_id = auth.uid()
+          and bm.role = any(p_allowed_roles)
+    );
+$$;
+
+create or replace function public.enb_has_sale_role(
+    p_sale_id uuid, p_allowed_roles text[]
+)
+returns boolean
+language sql stable security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.sales s
+        where s.id = p_sale_id
+          and public.enb_has_business_role(s.business_id, p_allowed_roles)
+    );
+$$;
+
+create or replace function public.enb_has_purchase_role(
+    p_purchase_id uuid, p_allowed_roles text[]
+)
+returns boolean
+language sql stable security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.purchases p
+        where p.id = p_purchase_id
+          and public.enb_has_business_role(p.business_id, p_allowed_roles)
+    );
+$$;
+
+revoke all on function public.enb_has_business_role(uuid, text[]) from public, anon;
+revoke all on function public.enb_has_sale_role(uuid, text[]) from public, anon;
+revoke all on function public.enb_has_purchase_role(uuid, text[]) from public, anon;
+grant execute on function public.enb_has_business_role(uuid, text[]) to authenticated;
+grant execute on function public.enb_has_sale_role(uuid, text[]) to authenticated;
+grant execute on function public.enb_has_purchase_role(uuid, text[]) to authenticated;
+
+do $$
+declare
+    item record;
+    t text;
+begin
+    for item in
+        select * from (values
+            ('cash_movements', array['owner','admin','manager','cashier']::text[]),
+            ('clients', array['owner','admin','manager','cashier']::text[]),
+            ('expenses', array['owner','admin','manager']::text[]),
+            ('products', array['owner','admin','manager']::text[]),
+            ('purchases', array['owner','admin','manager']::text[]),
+            ('sales', array['owner','admin','manager','cashier']::text[]),
+            ('suppliers', array['owner','admin','manager']::text[])
+        ) as permissions(table_name, insert_roles)
+    loop
+        t := item.table_name;
+        if to_regclass('public.' || t) is null then
+            raise notice 'Tabla no encontrada: %', t;
+            continue;
+        end if;
+
+        execute format(
+            'drop policy if exists enb_role_insert_guard on public.%I', t
+        );
+        execute format(
+            'create policy enb_role_insert_guard on public.%I
+             as restrictive for insert to authenticated
+             with check (public.enb_has_business_role(business_id, %L::text[]))',
+            t, item.insert_roles
+        );
+
+        execute format('drop policy if exists enb_role_update_guard on public.%I', t);
+        execute format(
+            'create policy enb_role_update_guard on public.%I
+             as restrictive for update to authenticated
+             using (public.enb_has_business_role(
+                business_id, array[''owner'',''admin'',''manager'']::text[]))
+             with check (public.enb_has_business_role(
+                business_id, array[''owner'',''admin'',''manager'']::text[]))',
+            t
+        );
+
+        execute format('drop policy if exists enb_role_delete_guard on public.%I', t);
+        execute format(
+            'create policy enb_role_delete_guard on public.%I
+             as restrictive for delete to authenticated
+             using (public.enb_has_business_role(
+                business_id, array[''owner'',''admin'']::text[]))',
+            t
+        );
+    end loop;
+end;
+$$;
+
+drop policy if exists enb_sale_items_role_guard on public.sale_items;
+create policy enb_sale_items_role_guard on public.sale_items
+as restrictive for all to authenticated
+using (public.enb_has_sale_role(sale_id, array['owner','admin','manager','cashier']::text[]))
+with check (public.enb_has_sale_role(sale_id, array['owner','admin','manager','cashier']::text[]));
+
+drop policy if exists enb_purchase_items_role_guard on public.purchase_items;
+create policy enb_purchase_items_role_guard on public.purchase_items
+as restrictive for all to authenticated
+using (public.enb_has_purchase_role(purchase_id, array['owner','admin','manager']::text[]))
+with check (public.enb_has_purchase_role(purchase_id, array['owner','admin','manager']::text[]));
+
+commit;
+```
+
+## Archivo: `ENB_03_INTEGRACION/03_RLS/ENB_RLS_002_tenant_isolation.sql`
+
+```sql
+-- ENB_RLS_002_tenant_isolation.sql
+-- Aislamiento de datos entre negocios.
+-- BORRADOR: requiere verificar las tablas y columnas.
+
+begin;
+
+do $$
+declare
+    table_name text;
+    required_tables text[] := array[
+        'cash_movements', 'clients', 'expenses', 'products',
+        'purchases', 'sales', 'suppliers'
+    ];
+begin
+    foreach table_name in array required_tables
+    loop
+        if to_regclass('public.' || table_name) is null then
+            raise notice 'Tabla pendiente: %', table_name;
+            continue;
+        end if;
+
+        if not exists (
+            select 1 from information_schema.columns c
+            where c.table_schema = 'public'
+              and c.table_name = table_name
+              and c.column_name = 'business_id'
+        ) then
+            raise notice 'Falta business_id en: %', table_name;
+            continue;
+        end if;
+
+        execute format('alter table public.%I enable row level security', table_name);
+        execute format('drop policy if exists enb_member_access on public.%I', table_name);
+        execute format(
+            'create policy enb_member_access on public.%I as permissive
+             for all to authenticated
+             using (public.enb_is_business_member(business_id))
+             with check (public.enb_is_business_member(business_id))',
+            table_name
+        );
+        execute format('drop policy if exists enb_tenant_guard on public.%I', table_name);
+        execute format(
+            'create policy enb_tenant_guard on public.%I as restrictive
+             for all to authenticated
+             using (public.enb_is_business_member(business_id))
+             with check (public.enb_is_business_member(business_id))',
+            table_name
+        );
+        execute format('revoke all on table public.%I from anon', table_name);
+        raise notice 'RLS configurado para: %', table_name;
+    end loop;
+end;
+$$;
+
+alter table public.business_members enable row level security;
+drop policy if exists enb_members_select_self on public.business_members;
+create policy enb_members_select_self
+on public.business_members
+for select to authenticated
+using (user_id = (select auth.uid()));
+
+revoke insert, update, delete on public.business_members from anon, authenticated;
+commit;
+```
+
+## Archivo: `ENB_03_INTEGRACION/03_RLS/ENB_RLS_003_child_tables.sql`
+
+```sql
+-- ENB_RLS_003_child_tables.sql
+-- BORRADOR: verificar relaciones y columnas.
+
+begin;
+
+create or replace function public.enb_can_access_sale(p_sale_id uuid)
+returns boolean
+language sql stable security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.sales s
+        where s.id = p_sale_id
+          and public.enb_is_business_member(s.business_id)
+    );
+$$;
+
+create or replace function public.enb_can_access_purchase(p_purchase_id uuid)
+returns boolean
+language sql stable security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.purchases p
+        where p.id = p_purchase_id
+          and public.enb_is_business_member(p.business_id)
+    );
+$$;
+
+revoke all on function public.enb_can_access_sale(uuid) from public, anon;
+revoke all on function public.enb_can_access_purchase(uuid) from public, anon;
+grant execute on function public.enb_can_access_sale(uuid) to authenticated;
+grant execute on function public.enb_can_access_purchase(uuid) to authenticated;
+
+alter table public.sale_items enable row level security;
+drop policy if exists enb_sale_items_access on public.sale_items;
+create policy enb_sale_items_access
+on public.sale_items for all to authenticated
+using (public.enb_can_access_sale(sale_id))
+with check (public.enb_can_access_sale(sale_id));
+
+alter table public.purchase_items enable row level security;
+drop policy if exists enb_purchase_items_access on public.purchase_items;
+create policy enb_purchase_items_access
+on public.purchase_items for all to authenticated
+using (public.enb_can_access_purchase(purchase_id))
+with check (public.enb_can_access_purchase(purchase_id));
+
+revoke all on table public.sale_items from anon;
+revoke all on table public.purchase_items from anon;
+commit;
+```
+
+## Archivo: `ENB_03_INTEGRACION/04_INTEGRACIONES/ENB_INTEGRACION_002_BOOTSTRAP.js`
+
+```javascript
+/*
+ * ENB_INTEGRACION_002_BOOTSTRAP.js
+ * Inicialización ordenada de Supabase, ENB_DB y ENB_AUTH.
+ *
+ * Orden de carga:
+ * 1) Supabase JS v2 UMD (window.supabase)
+ * 2) ENB_INTEGRACION_001_CORE.js
+ * 3) ENB_DB_CONTRACT.js
+ * 4) ENB_AUTH.js
+ * 5) Este archivo
+ *
+ * CONFIG debe contener SUPABASE_URL y SUPABASE_ANON_KEY.
+ * Nunca incluir Service Role Key en el navegador.
+ */
+(function (global) {
+  "use strict";
+
+  const ENB_BOOTSTRAP = {
+    client: null,
+    initialized: false,
+
+    async init(config) {
+      if (this.initialized) return this.client;
+
+      if (!global.supabase?.createClient) {
+        throw new Error("No se cargó Supabase JS v2");
+      }
+      if (!global.ENB_CORE || !global.ENB_DB || !global.ENB_AUTH) {
+        throw new Error("Faltan ENB_CORE, ENB_DB o ENB_AUTH");
+      }
+
+      global.ENB_CORE.init(config);
+      const safeConfig = global.ENB_CORE.config;
+      const client = global.supabase.createClient(
+        safeConfig.SUPABASE_URL,
+        safeConfig.SUPABASE_ANON_KEY
+      );
+
+      global.ENB_DB.init(client);
+      global.ENB_AUTH.init(client);
+      this.client = client;
+
+      const session = await global.ENB_AUTH.getSession();
+      this.initialized = true;
+      global.ENB_CORE.emit("app:initialized", {
+        authenticated: Boolean(session),
+        user: session?.user || null
+      });
+
+      return client;
+    }
+  };
+
+  global.ENB_BOOTSTRAP = ENB_BOOTSTRAP;
+})(window);
+```
+
+## Archivo: `ENB_03_INTEGRACION/04_INTEGRACIONES/ENB_INTEGRACION_001_INVENTARIO_TECNICO.md`
+
+```markdown
+# ENB_INTEGRACION_001 — INVENTARIO TÉCNICO
+
+## 1. Objetivo
+Unificar los 30 módulos comerciales de El Negocio en el Bolsillo bajo una arquitectura común, evitando duplicaciones, incompatibilidades y accesos inseguros a los datos.
+
+## 2. Módulos existentes
+
+### Gestión comercial
+01. price-manager.js
+02. promotions.js
+03. loyalty.js
+04. branches.js
+05. backup.js
+
+### Administración y operaciones
+06. invoicing.js
+07. taxes.js
+08. deliveries.js
+09. cash-flow.js
+10. budgets.js
+
+### Gestión operativa
+11. returns.js
+12. appointments.js
+13. tasks.js
+14. notifications.js
+15. documents.js
+
+### Personal y precios
+16. price-lists.js
+17. commissions.js
+18. shifts.js
+19. recurring-expenses.js
+20. product-bundles.js
+
+### Clientes y proveedores
+21. whatsapp.js
+22. customer-portal.js
+23. suppliers-portal.js
+24. sales-goals.js
+25. customer-segmentation.js
+
+### Inteligencia administrativa
+26. ai-assistant.js
+27. sales-forecast.js
+28. inventory-forecast.js
+29. audit-log.js
+30. business-settings.js
+
+## 3. Núcleo compartido
+La aplicación deberá disponer de servicios centrales:
+- ENB_CORE: inicialización y configuración.
+- ENB_AUTH: autenticación y sesiones.
+- ENB_DB: acceso a la base de datos.
+- ENB_PERMISSIONS: autorización por negocio y usuario.
+- ENB_EVENTS: comunicación entre módulos.
+- ENB_VALIDATION: validación de datos.
+- ENB_ERRORS: manejo uniforme de errores.
+- ENB_AUDIT: registro de operaciones.
+- ENB_SYNC: sincronización de datos.
+- ENB_CONFIG: configuración general.
+
+Estos nombres son una propuesta de arquitectura, no una afirmación de que todos esos archivos ya existan.
+
+## 4. Dependencias principales
+- Ventas depende de productos, clientes, precios, stock y caja.
+- Compras depende de proveedores, productos, costos y stock.
+- Devoluciones depende de ventas y movimientos de inventario.
+- Promociones depende de productos, precios y ventas.
+- Fidelización depende de clientes y ventas.
+- Comisiones depende de ventas y empleados.
+- Flujo de caja depende de ventas, gastos, pagos y caja.
+- Pronóstico de ventas depende del historial comercial.
+- Pronóstico de inventario depende de productos, stock y ventas.
+- Segmentación depende de clientes e historial de compras.
+- Portal de clientes depende de autenticación y permisos.
+- Portal de proveedores depende de autenticación y permisos.
+- Auditoría depende de los eventos y operaciones del sistema.
+
+## 5. Tablas conocidas del proyecto
+Se han identificado previamente estos nombres:
+- business_members
+- cash_movements
+- clients
+- expenses
+- products
+- profiles
+- purchase_items
+- purchases
+- sale_items
+- sales
+- suppliers
+
+La existencia y estructura actual de estas tablas debe verificarse antes de generar migraciones.
+
+## 6. Reglas de integración
+1. Todos los registros comerciales deben estar asociados al negocio correspondiente.
+2. Los módulos no deben conectarse directamente a credenciales privilegiadas.
+3. Las operaciones financieras y de inventario deben ejecutarse de forma transaccional.
+4. La autorización debe verificarse en el servidor y en la base de datos.
+5. Los módulos deben compartir una única fuente de datos.
+6. Los errores deben tener un formato uniforme.
+7. Las operaciones importantes deben dejar trazabilidad.
+8. No deben existir dos versiones incompatibles del mismo núcleo.
+9. Los datos de demostración no deben mezclarse con los datos reales.
+10. Las integraciones externas deben utilizar servicios seguros del backend.
+
+## 7. Compatibilidad con Google AI Studio
+La aplicación debe poder desarrollarse mediante un backend seguro.
+Supabase podrá mantenerse como base de datos y autenticación si la auditoría confirma su compatibilidad con la arquitectura final.
+No se debe asumir que Google AI Studio reemplaza automáticamente a PostgreSQL, RPC, RLS o los servicios de autenticación.
+
+## 8. Estado
+Documento de arquitectura provisional.
+Pendiente:
+- Verificar archivos originales.
+- Confirmar nombres y columnas de tablas.
+- Confirmar dependencias reales de cada módulo.
+- Unificar interfaces de acceso a datos.
+- Diseñar migraciones y RPC definitivas.
+```
+
+## Archivo: `ENB_03_INTEGRACION/04_INTEGRACIONES/ENB_INTEGRACION_001_CORE.js`
+
+```javascript
+/*
+ * ENB_INTEGRACION_001_CORE.js
+ * Núcleo común mínimo de integración.
+ *
+ * No crea clientes ni accede a la base de datos.
+ * Define configuración validada, contexto de negocio y eventos.
+ */
+(function (global) {
+  "use strict";
+
+  const ENB_CORE = {
+    version: "0.1.0",
+    config: null,
+    businessId: null,
+    listeners: new Map(),
+
+    init(config) {
+      if (!config || typeof config !== "object") {
+        throw new Error("ENB: falta la configuración");
+      }
+      const required = ["SUPABASE_URL", "SUPABASE_ANON_KEY"];
+      for (const key of required) {
+        if (typeof config[key] !== "string" || !config[key].trim()) {
+          throw new Error("ENB: configuración incompleta: " + key);
+        }
+      }
+      if (!/^https:\/\//i.test(config.SUPABASE_URL)) {
+        throw new Error("ENB: SUPABASE_URL debe usar HTTPS");
+      }
+      this.config = Object.freeze({
+        SUPABASE_URL: config.SUPABASE_URL.trim(),
+        SUPABASE_ANON_KEY: config.SUPABASE_ANON_KEY.trim()
+      });
+      return this;
+    },
+
+    setBusinessId(businessId) {
+      if (businessId !== null &&
+          (typeof businessId !== "string" || !businessId.trim())) {
+        throw new Error("ENB: identificador de negocio inválido");
+      }
+      this.businessId = businessId;
+      this.emit("business:changed", { businessId });
+    },
+
+    getBusinessId() {
+      return this.businessId;
+    },
+
+    on(eventName, callback) {
+      if (typeof callback !== "function") {
+        throw new TypeError("El callback debe ser una función");
+      }
+      if (!this.listeners.has(eventName)) this.listeners.set(eventName, new Set());
+      this.listeners.get(eventName).add(callback);
+      return () => this.listeners.get(eventName)?.delete(callback);
+    },
+
+    emit(eventName, detail) {
+      for (const callback of this.listeners.get(eventName) || []) {
+        try { callback(detail); }
+        catch (error) { global.console?.error("[ENB event]", error); }
+      }
+    }
+  };
+
+  global.ENB_CORE = ENB_CORE;
+})(window);
+```
+
+## Archivo: `ENB_03_INTEGRACION/04_INTEGRACIONES/ENB_DB_CONTRACT.js`
+
+```javascript
+/*
+ * ENB_DB_CONTRACT.js
+ * Contrato provisional de acceso a datos.
+ * No reemplaza todavía los adaptadores existentes.
+ */
+(function (global) {
+  "use strict";
+
+  const ENB_DB = {
+    client: null,
+
+    init(supabaseClient) {
+      if (!supabaseClient) throw new Error("Falta el cliente de base de datos");
+      this.client = supabaseClient;
+      return true;
+    },
+
+    requireClient() {
+      if (!this.client) throw new Error("ENB_DB no fue inicializado");
+      return this.client;
+    },
+
+    async select(table, options = {}) {
+      const db = this.requireClient();
+      let query = db.from(table).select(options.columns || "*");
+      if (options.filters) {
+        for (const [column, value] of Object.entries(options.filters)) {
+          query = query.eq(column, value);
+        }
+      }
+      if (options.limit) query = query.limit(options.limit);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    },
+
+    async insert(table, payload) {
+      const { data, error } = await this.requireClient()
+        .from(table).insert(payload).select();
+      if (error) throw error;
+      return data;
+    },
+
+    async update(table, filters, changes) {
+      let query = this.requireClient().from(table).update(changes);
+      for (const [column, value] of Object.entries(filters)) {
+        query = query.eq(column, value);
+      }
+      const { data, error } = await query.select();
+      if (error) throw error;
+      return data;
+    },
+
+    async remove(table, filters) {
+      let query = this.requireClient().from(table).delete();
+      for (const [column, value] of Object.entries(filters)) {
+        query = query.eq(column, value);
+      }
+      const { data, error } = await query.select();
+      if (error) throw error;
+      return data;
+    },
+
+    async rpc(functionName, parameters = {}) {
+      const { data, error } = await this.requireClient().rpc(functionName, parameters);
+      if (error) throw error;
+      return data;
+    }
+  };
+
+  global.ENB_DB = ENB_DB;
+})(window);
+```
+
+## Archivo: `ENB_03_INTEGRACION/04_INTEGRACIONES/ENB_AUTH.js`
+
+```javascript
+/*
+ * ENB_AUTH.js
+ * Integración 004 — Autenticación y sesiones.
+ * Requiere Supabase JS v2.
+ * Nunca colocar la Service Role Key en el navegador.
+ */
+(function (global) {
+  "use strict";
+
+  const ENB_AUTH = {
+    client: null,
+    currentUser: null,
+    currentBusinessId: null,
+
+    init(supabaseClient) {
+      if (!supabaseClient?.auth) throw new Error("Cliente Supabase inválido");
+      this.client = supabaseClient;
+      return true;
+    },
+
+    requireClient() {
+      if (!this.client) throw new Error("ENB_AUTH no fue inicializado");
+      return this.client;
+    },
+
+    async register(email, password, metadata = {}) {
+      const { data, error } = await this.requireClient().auth.signUp({
+        email, password,
+        options: { data: { full_name: metadata.fullName || "" } }
+      });
+      if (error) throw error;
+      return {
+        user: data.user, session: data.session,
+        confirmationRequired: !data.session
+      };
+    },
+
+    async login(email, password) {
+      const { data, error } = await this.requireClient().auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      this.currentUser = data.user;
+      this.currentBusinessId = null;
+      return data;
+    },
+
+    async logout() {
+      const { error } = await this.requireClient().auth.signOut();
+      if (error) throw error;
+      this.currentUser = null;
+      this.currentBusinessId = null;
+      return true;
+    },
+
+    async getSession() {
+      const { data, error } = await this.requireClient().auth.getSession();
+      if (error) throw error;
+      this.currentUser = data.session?.user || null;
+      return data.session;
+    },
+
+    async getCurrentUser() {
+      const { data, error } = await this.requireClient().auth.getUser();
+      if (error) throw error;
+      this.currentUser = data.user;
+      return data.user;
+    },
+
+    async recoverPassword(email, redirectTo) {
+      const { error } = await this.requireClient().auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      return true;
+    },
+
+    async updatePassword(newPassword) {
+      const { data, error } = await this.requireClient().auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      return data.user;
+    },
+
+    async getBusinesses() {
+      const db = this.requireClient();
+      const user = await this.getCurrentUser();
+      if (!user) throw new Error("Usuario no autenticado");
+      const { data, error } = await db.from("business_members")
+        .select("business_id,user_id").eq("user_id", user.id);
+      if (error) throw error;
+      return data || [];
+    },
+
+    async selectBusiness(businessId) {
+      if (!businessId) throw new Error("Falta seleccionar un negocio");
+      const memberships = await this.getBusinesses();
+      const membership = memberships.find(item => item.business_id === businessId);
+      if (!membership) throw new Error("No tenés acceso a ese negocio");
+      this.currentBusinessId = businessId;
+      return businessId;
+    },
+
+    getCurrentBusinessId() { return this.currentBusinessId; },
+    isAuthenticated() { return Boolean(this.currentUser); }
+  };
+
+  global.ENB_AUTH = ENB_AUTH;
+})(window);
+```
+
+## Archivo: `ENB_03_INTEGRACION/04_INTEGRACIONES/ENB_AUTH_INIT.js`
+
+```javascript
+/*
+ * Inicialización de autenticación.
+ * Cargar después de CONFIG, Supabase JS v2 y ENB_AUTH.js.
+ */
+const supabaseClient = window.supabase.createClient(
+  CONFIG.SUPABASE_URL,
+  CONFIG.SUPABASE_ANON_KEY
+);
+
+ENB_AUTH.init(supabaseClient);
+
+const session = await ENB_AUTH.getSession();
+
+if (session) {
+  console.log("Sesión activa");
+} else {
+  console.log("Es necesario iniciar sesión");
+}
+```
+
+## Archivo: `ENB_03_INTEGRACION/05_CALIDAD/ENB_PRODUCTION_CHECKLIST.md`
+
+```markdown
+# ENB — CONTROL DE CALIDAD Y PRODUCCIÓN
+
+## A. Aplicación
+- [ ] Todos los módulos cargan correctamente.
+- [ ] No existen funciones globales duplicadas.
+- [ ] No existen errores críticos en consola.
+- [ ] La navegación funciona en móviles.
+- [ ] Los formularios validan sus datos.
+- [ ] Los mensajes de error son comprensibles.
+
+## B. Autenticación
+- [ ] Registro de usuarios.
+- [ ] Inicio de sesión.
+- [ ] Cierre de sesión.
+- [ ] Recuperación de contraseña.
+- [ ] Renovación y expiración de sesiones.
+- [ ] Selección de negocio.
+- [ ] Control de roles y permisos.
+
+## C. Base de datos
+- [ ] Esquema definitivo documentado.
+- [ ] Relaciones y claves foráneas verificadas.
+- [ ] Índices necesarios.
+- [ ] Migraciones versionadas.
+- [ ] Políticas RLS probadas.
+- [ ] RPC transaccionales probadas.
+- [ ] Copias de seguridad verificadas.
+
+## D. Operaciones comerciales
+- [ ] Crear venta.
+- [ ] Registrar pago.
+- [ ] Descontar stock.
+- [ ] Registrar compra.
+- [ ] Recibir mercadería.
+- [ ] Registrar gastos.
+- [ ] Abrir caja.
+- [ ] Cerrar caja.
+- [ ] Registrar devoluciones.
+- [ ] Verificar historial.
+
+## E. Seguridad
+- [ ] Separación de datos entre negocios.
+- [ ] No exponer claves privadas.
+- [ ] Validar permisos en servidor.
+- [ ] Proteger operaciones administrativas.
+- [ ] Verificar accesos de clientes y proveedores.
+- [ ] Auditoría de operaciones críticas.
+- [ ] Protección contra operaciones duplicadas.
+
+## F. Suscripciones
+- [ ] Planes y funcionalidades definidos.
+- [ ] Checkout de Mercado Pago.
+- [ ] Validación de notificaciones.
+- [ ] Renovaciones.
+- [ ] Pagos rechazados.
+- [ ] Cancelaciones.
+- [ ] Control de acceso según suscripción.
+
+## G. Rendimiento y publicación
+- [ ] Pruebas en Android.
+- [ ] Pruebas en iOS.
+- [ ] Diseño adaptable.
+- [ ] Optimización de consultas.
+- [ ] Manejo de desconexiones.
+- [ ] Política de privacidad.
+- [ ] Términos y condiciones.
+- [ ] Dominio y certificado HTTPS.
+- [ ] Entorno de pruebas separado de producción.
+
+## Resultado final
+No publicar hasta resolver todos los controles críticos.
+Cada prueba debe tener evidencia y responsable.
+```
+
+## Archivo: `ENB_03_INTEGRACION/05_CALIDAD/ENB_VALIDATION.js`
+
+```javascript
+/*
+ * ENB_VALIDATION.js
+ * Validaciones reutilizables para formularios y módulos ENB.
+ * Son validaciones de interfaz: el servidor debe validar nuevamente.
+ */
+(function (global) {
+  "use strict";
+
+  function fail(field, reason) {
+    throw new Error((field || "Dato") + ": " + reason);
+  }
+
+  const ENB_VALIDATION = {
+    required(value, field = "Campo") {
+      if (value === null || value === undefined ||
+          (typeof value === "string" && !value.trim())) {
+        fail(field, "es obligatorio");
+      }
+      return value;
+    },
+
+    text(value, field = "Texto", maxLength = 200) {
+      this.required(value, field);
+      if (typeof value !== "string") fail(field, "debe ser texto");
+      const result = value.trim();
+      if (result.length > maxLength) fail(field, "supera el largo permitido");
+      return result;
+    },
+
+    positiveNumber(value, field = "Número") {
+      const number = Number(value);
+      if (!Number.isFinite(number) || number <= 0) {
+        fail(field, "debe ser un número mayor que cero");
+      }
+      return number;
+    },
+
+    nonNegativeNumber(value, field = "Número") {
+      const number = Number(value);
+      if (!Number.isFinite(number) || number < 0) {
+        fail(field, "no puede ser negativo");
+      }
+      return number;
+    },
+
+    money(value, field = "Importe") {
+      const number = this.nonNegativeNumber(value, field);
+      return Math.round((number + Number.EPSILON) * 100) / 100;
+    },
+
+    email(value) {
+      this.required(value, "Correo");
+      const email = String(value).trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        fail("Correo", "no tiene un formato válido");
+      }
+      return email;
+    },
+
+    date(value, field = "Fecha") {
+      this.required(value, field);
+      if (typeof value !== "string" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        fail(field, "debe usar el formato AAAA-MM-DD");
+      }
+      const [y, m, d] = value.split("-").map(Number);
+      const date = new Date(Date.UTC(y, m - 1, d));
+      if (date.getUTCFullYear() !== y ||
+          date.getUTCMonth() !== m - 1 ||
+          date.getUTCDate() !== d) {
+        fail(field, "no es una fecha real");
+      }
+      return value;
+    },
+
+    uuid(value, field = "Identificador") {
+      this.required(value, field);
+      const result = String(value).trim();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(result)) {
+        fail(field, "no es un UUID válido");
+      }
+      return result;
+    },
+
+    product(product) {
+      if (!product || typeof product !== "object") {
+        fail("Producto", "los datos no son válidos");
+      }
+      this.text(product.name, "Nombre del producto", 120);
+      this.money(product.sale_price, "Precio de venta");
+      this.money(product.cost_price, "Costo");
+      this.nonNegativeNumber(product.stock, "Stock");
+      return true;
+    },
+
+    positiveInteger(value, field = "Cantidad") {
+      const number = this.positiveNumber(value, field);
+      if (!Number.isInteger(number)) fail(field, "debe ser un número entero");
+      return number;
+    }
+  };
+
+  global.ENB_VALIDATION = ENB_VALIDATION;
+})(window);
+```
+
+## Archivo: `ENB_03_INTEGRACION/05_CALIDAD/ENB_ERRORS.js`
+
+```javascript
+/*
+ * ENB_ERRORS.js
+ * Integración 005 — Manejo centralizado de errores.
+ */
+(function (global) {
+  "use strict";
+
+  const MESSAGES = {
+    AUTH_REQUIRED: "Necesitás iniciar sesión.",
+    PERMISSION_DENIED: "No tenés permisos para realizar esta acción.",
+    NOT_FOUND: "No encontramos el registro solicitado.",
+    DUPLICATE: "Esta operación ya fue registrada.",
+    VALIDATION: "Revisá los datos ingresados.",
+    NETWORK: "No pudimos conectar con el servidor.",
+    STOCK_INSUFFICIENT: "No hay suficiente stock disponible.",
+    UNKNOWN: "Ocurrió un error inesperado."
+  };
+
+  const ENB_ERRORS = {
+    normalize(error) {
+      const code = error?.code || "";
+      const message = String(error?.message || "");
+
+      if (code === "23505") return { code: "DUPLICATE", message: MESSAGES.DUPLICATE };
+      if (code === "42501") return { code: "PERMISSION_DENIED", message: MESSAGES.PERMISSION_DENIED };
+      if (code === "PGRST116") return { code: "NOT_FOUND", message: MESSAGES.NOT_FOUND };
+      if (/stock insuficiente/i.test(message)) return { code: "STOCK_INSUFFICIENT", message: MESSAGES.STOCK_INSUFFICIENT };
+      if (/fetch|network|failed to connect|timeout/i.test(message)) return { code: "NETWORK", message: MESSAGES.NETWORK };
+      if (error?.name === "TypeError" && !code) return { code: "NETWORK", message: MESSAGES.NETWORK };
+      return { code: "UNKNOWN", message: MESSAGES.UNKNOWN };
+    },
+
+    handle(error, options = {}) {
+      const normalized = this.normalize(error);
+      if (options.debug && global.console) console.error("[ENB]", error);
+      if (typeof options.onError === "function") options.onError(normalized);
+      return normalized;
+    }
+  };
+
+  global.ENB_ERRORS = ENB_ERRORS;
+})(window);
+```
+
+## Archivo: `ENB_03_INTEGRACION/05_CALIDAD/ENB_TESTS.js`
+
+```javascript
+/*
+ * ENB_TESTS.js
+ * Integración 005 — Pruebas locales.
+ * Requiere ENB_VALIDATION.js.
+ */
+(function (global) {
+  "use strict";
+
+  const tests = [];
+  function test(name, callback) { tests.push({ name, callback }); }
+  function assert(condition, message) {
+    if (!condition) throw new Error(message || "La prueba falló");
+  }
+  function assertThrows(callback) {
+    let thrown = false;
+    try { callback(); } catch (_) { thrown = true; }
+    assert(thrown, "Se esperaba un error");
+  }
+
+  test("Acepta números positivos", () => assert(ENB_VALIDATION.positiveNumber(10, "Precio") === 10));
+  test("Rechaza números negativos", () => assertThrows(() => ENB_VALIDATION.positiveNumber(-5, "Precio")));
+  test("Rechaza valores vacíos", () => assertThrows(() => ENB_VALIDATION.required("", "Nombre")));
+  test("Valida correo electrónico", () => assert(ENB_VALIDATION.email("prueba@ejemplo.com")));
+  test("Rechaza correo inválido", () => assertThrows(() => ENB_VALIDATION.email("correo-invalido")));
+  test("Valida fechas", () => assert(ENB_VALIDATION.date("2026-12-04")));
+  test("Rechaza fechas inválidas", () => assertThrows(() => ENB_VALIDATION.date("fecha-invalida")));
+  test("Valida nombres de productos", () => assert(ENB_VALIDATION.product({
+    name: "Brownie", sale_price: 5000, cost_price: 2200, stock: 10
+  })));
+
+  function run() {
+    const results = tests.map(({ name, callback }) => {
+      try { callback(); return { name, status: "PASS" }; }
+      catch (error) { return { name, status: "FAIL", error: error.message }; }
+    });
+    const passed = results.filter(result => result.status === "PASS").length;
+    return { total: results.length, passed, failed: results.length - passed, results };
+  }
+
+  global.ENB_TESTS = { run };
+})(window);
+```
